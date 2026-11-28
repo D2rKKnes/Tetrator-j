@@ -118,7 +118,7 @@ public class TerraBlocks{
     //storage
     coreResistance, 
     //OTHER =---
-    debugAssembler, debugAssembler2;
+    debugAssembler, debugAssembler2, debugPad;
     
     public static void load(){
         //VERILUS & SERPULO =---
@@ -2722,6 +2722,20 @@ public class TerraBlocks{
                                            UnitTypes.vela, 1, UnitTypes.quad, 1, UnitTypes.sei, 1, UnitTypes.aegires, 1, 
                                            UnitTypes.quasar, 1, UnitTypes.fortress, 1, UnitTypes.mega, 1));
             consumePower(5000f / 60);
+        }};
+        debugPad = new ConversionPad("debug-pad"){{
+            requirements(Category.units, BuildVisibility.debugOnly, with(Items.silicon, 666));
+            size = 3;
+            craftTime = 60f;
+            consumes.power(1f);
+            upgrades.add(
+                new UnitType[]{UnitTypes.dagger, UnitTypes.mace},
+                new UnitType[]{UnitTypes.flare, UnitTypes.horizon},
+                new UnitType[]{UnitTypes.horizon, UnitTypes.eclipse},
+                new UnitType[]{TerraUnitTypes.wick, TerraUnitTypes.inevitabilityCore},
+                new UnitType[]{TerraUnitTypes.invader, TerraUnitTypes.devastator},
+                new UnitType[]{TerraUnitTypes.dart, TerraUnitTypes.myDoom}
+            );
         }};
     }
 }
