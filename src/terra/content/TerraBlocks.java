@@ -2728,14 +2728,12 @@ public class TerraBlocks{
             size = 3;
             craftTime = 60f;
             consumePower(1f);
-            upgrades.add(
-                new UnitType[]{UnitTypes.dagger, UnitTypes.mace},
-                new UnitType[]{UnitTypes.flare, UnitTypes.horizon},
-                new UnitType[]{UnitTypes.horizon, UnitTypes.eclipse},
-                new UnitType[]{TerraUnitTypes.wick, TerraUnitTypes.inevitabilityCore},
-                new UnitType[]{TerraUnitTypes.invader, TerraUnitTypes.devastator},
-                new UnitType[]{TerraUnitTypes.dart, TerraUnitTypes.myDoom}
-            );
+            upgrades.add(new UnitType[]{UnitTypes.dagger, UnitTypes.mace});
+            upgrades.add(new UnitType[]{UnitTypes.flare, UnitTypes.horizon});
+            upgrades.add(new UnitType[]{UnitTypes.horizon, UnitTypes.eclipse});
+            upgrades.add(new UnitType[]{TerraUnitTypes.wick, TerraUnitTypes.inevitabilityCore});
+            upgrades.add(new UnitType[]{TerraUnitTypes.invader, TerraUnitTypes.devastator});
+            upgrades.add(new UnitType[]{TerraUnitTypes.dart, TerraUnitTypes.myDoom});
         }};
     }
 }
