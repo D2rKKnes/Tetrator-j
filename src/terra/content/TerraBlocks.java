@@ -2727,7 +2727,7 @@ public class TerraBlocks{
             requirements(Category.units, BuildVisibility.debugOnly, with(Items.silicon, 666));
             size = 3;
             craftTime = 60f;
-            consumes.power(1f);
+            consumePower(1f);
             upgrades.add(
                 new UnitType[]{UnitTypes.dagger, UnitTypes.mace},
                 new UnitType[]{UnitTypes.flare, UnitTypes.horizon},
