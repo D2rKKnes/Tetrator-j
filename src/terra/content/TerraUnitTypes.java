@@ -4306,7 +4306,8 @@ public class TerraUnitTypes {
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
-                            moveX = moveY = 4f;
+                            moveX = -4f;
+                            moveY = 4f;
                             moveRot = 190f;
                             x = -31f / 4f + 4f;
                             y = 9.5f / 4f - 4f;
@@ -4318,7 +4319,8 @@ public class TerraUnitTypes {
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
-                            moveX = moveY = 4f;
+                            moveX = -4f;
+                            moveY = 4f;
                             moveRot = 150f;
                             x = -29f / 4f + 4f;
                             y = 15.5f / 4f - 4f;
