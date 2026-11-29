@@ -4271,10 +4271,14 @@ public class TerraUnitTypes {
             hitSize = 14f;
             health = 950;
             armor = 6;
+            buildSpeed = 0.75f;
             engineSize = 3f;
             engineOffset = 7f;
             lowAltitude = true;
             constructor = UnitEntity::create;
+            setEnginesMirror(
+                new UnitEngine(25f / 4f, -21f / 4f, 2f, 45f)
+            );
             abilities.addAll(
                 new RegenAbility() {{
                     amount = 25f / 60f;
@@ -4293,23 +4297,31 @@ public class TerraUnitTypes {
                     inaccuracy = 1f;
                     velocityRnd = 0.1f;
                     mirror = false;
+                    minWarmup = 0.8f;
                     parts.addAll(
-                        new RegionPart("-string"){{
+                        new RegionPart("-spine"){{
                             progress = PartProgress.warmup;
+                            heatProgress = p -> Mathf.absin(Time.time * 16f, 7f, 1f);
                             mirror = true;
-                            layerOffset = -0.001f;
+                            layerOffset = -0.01f;
+                            heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
-                            moveX = 7f;
-                            moveY = 4f;
-                            moveRot = -10f;
-                            rotation = 180f;
-                            y = -2f;
-                            moves.addAll(
-                                new PartMove(){{
-                                    progress = PartProgress.reload;
-                                    rot = -35;
-                                }}
-                            );
+                            moveX = moveY = 4f;
+                            rotation = 115f;
+                            x = 23f / 4f - 4f;
+                            y = 23.5f / 4f - 4f;
+                        }},
+                        new RegionPart("-spine"){{
+                            progress = PartProgress.warmup.delay(2 * 0.2f);
+                            heatProgress = p -> Mathf.absin(Time.time + 2 * 16f, 7f, 1f);
+                            mirror = true;
+                            layerOffset = -0.01f;
+                            heatLayerOffset = 0.005f;
+                            heatColor = TerraPal.pinkFront;
+                            moveX = moveY = 4f;
+                            rotation = 150f;
+                            x = 29f / 4f - 4f;
+                            y = 15.5f / 4f - 4f;
                         }}
                     );
                     bullet = new FlakBulletType(2.5f, 85){{
@@ -4332,7 +4344,7 @@ public class TerraUnitTypes {
                         collidesTeam = true;
     
                         lifetime = 65f;
-                        backColor = lightColor = trailColor = TerraPal.pinkFront;
+                        backColor = lightColor = trailColor = lightColor = healColor = TerraPal.pinkFront;
                         frontColor = Color.white;
     
                         hitEffect = new ExplosionEffect(){{
@@ -4340,11 +4352,10 @@ public class TerraUnitTypes {
                             waveStroke = 6f;
                             waveLife = 10f;
                             waveRadBase = 7f;
-                            waveColor = backColor;
+                            waveColor = sparkColor = TerraPal.pinkBack;
                             waveRad = 30f;
                             smokes = 6;
-                            smokeColor = Color.white;
-                            sparkColor = backColor;
+                            smokeColor = TerraPal.pinkFront;
                             sparks = 6;
                             sparkRad = 35f;
                             sparkStroke = 1.5f;
@@ -4377,7 +4388,7 @@ public class TerraUnitTypes {
                                     
                             pierce = true;
                             sprite = "missile-large";
-                            backColor = hitColor = trailColor = TerraPal.pinkFront;
+                            backColor = hitColor = trailColor = lightColor = healColor = TTerraPal.pinkFront;
                             frontColor = Color.white;
                             trailWidth = 2f;
                             trailLength = 6;
@@ -4388,7 +4399,7 @@ public class TerraUnitTypes {
                 new RepairBeamWeapon("terra-pink-heal-mount"){{
                     x = 19f / 4f;
                     y = -7f / 4f;
-                    shootY = 6.5f;
+                    shootY = 5f;
                     cooldownTime = 30f;
                     beamWidth = 0.6f;
                     repairSpeed = 30f / 60f;
