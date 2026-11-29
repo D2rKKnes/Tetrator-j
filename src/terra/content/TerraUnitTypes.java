@@ -4310,11 +4310,11 @@ public class TerraUnitTypes {
                             moveY = 4f;
                             moveRot = 190f;
                             x = -31f / 4f + 4f;
-                            y = 9.5f / 4f - 4f;
+                            y = 2.5f / 4f - 4f;
                         }},
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup.delay(0.5f);
-                            heatProgress = p -> Mathf.absin((Time.time + 2) * 2f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin((Time.time + 30) * 2f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
