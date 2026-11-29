@@ -4277,7 +4277,7 @@ public class TerraUnitTypes {
             lowAltitude = true;
             constructor = UnitEntity::create;
             setEnginesMirror(
-                new UnitEngine(25f / 4f, -21f / 4f, 2f, 45f)
+                new UnitEngine(25f / 4f, -21f / 4f, 1.8f, -45f)
             );
             abilities.addAll(
                 new RegenAbility() {{
@@ -4307,19 +4307,19 @@ public class TerraUnitTypes {
                             heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
                             moveX = moveY = 4f;
-                            rotation = 115f;
+                            rotation = -115f;
                             x = 23f / 4f - 4f;
                             y = 23.5f / 4f - 4f;
                         }},
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup.delay(2 * 0.2f);
-                            heatProgress = p -> Mathf.absin(Time.time + 2 * 16f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin((Time.time + 2) * 16f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
                             moveX = moveY = 4f;
-                            rotation = 150f;
+                            rotation = -150f;
                             x = 29f / 4f - 4f;
                             y = 15.5f / 4f - 4f;
                         }}
@@ -4347,7 +4347,7 @@ public class TerraUnitTypes {
                         backColor = lightColor = trailColor = lightColor = healColor = TerraPal.pinkFront;
                         frontColor = Color.white;
     
-                        hitEffect = new ExplosionEffect(){{
+                        hitEffect = new MultiEffect(new WrapEffect(Fx.dynamicSpikes, TerraPal.pinkFront, 45f), new ExplosionEffect(){{
                             lifetime = 28f;
                             waveStroke = 6f;
                             waveLife = 10f;
@@ -4360,7 +4360,7 @@ public class TerraUnitTypes {
                             sparkRad = 35f;
                             sparkStroke = 1.5f;
                             sparkLen = 4f;
-                        }};
+                        }});
     
                         weaveScale = 8f;
                         weaveMag = 1f;
