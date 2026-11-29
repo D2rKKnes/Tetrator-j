@@ -4301,26 +4301,26 @@ public class TerraUnitTypes {
                     parts.addAll(
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup;
-                            heatProgress = p -> Mathf.absin(Time.time * 13f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin(Time.time * 2f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
                             moveX = moveY = 4f;
-                            moveRot = 190f + 180f;
-                            x = -31f / 4f - 4f;
+                            moveRot = 190f;
+                            x = -31f / 4f + 4f;
                             y = 9.5f / 4f - 4f;
                         }},
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup.delay(0.5f);
-                            heatProgress = p -> Mathf.absin((Time.time + 2) * 13f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin((Time.time + 2) * 2f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
                             heatColor = TerraPal.pinkFront;
                             moveX = moveY = 4f;
-                            moveRot = 150f + 180f;
-                            x = -29f / 4f - 4f;
+                            moveRot = 150f;
+                            x = -29f / 4f + 4f;
                             y = 15.5f / 4f - 4f;
                         }}
                     );
@@ -4340,7 +4340,7 @@ public class TerraUnitTypes {
     
                         splashDamageRadius = 30f;
                         splashDamage = 55f;
-                        healPercent = 1.8f;
+                        healPercent = 2.3f;
                         collidesTeam = true;
     
                         lifetime = 65f;
