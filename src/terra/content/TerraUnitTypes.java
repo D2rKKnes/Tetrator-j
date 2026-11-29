@@ -4388,7 +4388,7 @@ public class TerraUnitTypes {
                                     
                             pierce = true;
                             sprite = "missile-large";
-                            backColor = hitColor = trailColor = lightColor = healColor = TTerraPal.pinkFront;
+                            backColor = hitColor = trailColor = lightColor = healColor = TerraPal.pinkFront;
                             frontColor = Color.white;
                             trailWidth = 2f;
                             trailLength = 6;
