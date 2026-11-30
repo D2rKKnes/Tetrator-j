@@ -17,8 +17,9 @@ public class TerraSounds {
     public static ObjectMap<String, Sound> sounds = new ObjectMap<>();
 
     public static Sound
-            railGunCharge, acceleratinglaserloop, jumpIn, shockwave,
+            railGunCharge, acceleratinglaserloop, jumpIn, shockwave, clang, continuousHeatRay,
             shootHeavy, shootBlackhole, shootFastLaser, shootLaunch, shootAlt2, shootElectro,
+            shootChain, shootEnergyBolt, shootEnergyBlast, energyBlastCharge,
             ExoelectricDisintegrationRayChargeUp, ExoelectricDisintegrationRayFire; //why i don't rename this
 
     public static void load() {
