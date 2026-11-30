@@ -152,7 +152,7 @@ public class AdvancedStatusEffect extends StatusEffect{
 
         if(inflictStatus != null){
             if(unit.hasEffect(inflictStatus)){
-                inflictTimer.remove(unit);
+                inflictTimer.remove(unit, 0f);
             } else {
                 float t = inflictTimer.get(unit, 0f);
                 if(t <= 0f){
@@ -178,7 +178,7 @@ public class AdvancedStatusEffect extends StatusEffect{
                     if(inflictIntervalEffect != Fx.none && !Vars.headless){
                         inflictIntervalEffect.at(unit.x, unit.y, 0, color, parentizeEffect ? unit : null);
                     }
-                    inflictTimer.remove(unit);
+                    inflictTimer.remove(unit, 0f);
                 } else {
                     t -= Time.delta;
                     inflictTimer.put(unit, t);
