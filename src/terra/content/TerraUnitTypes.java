@@ -4314,7 +4314,7 @@ public class TerraUnitTypes {
                         }},
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup.delay(0.5f);
-                            heatProgress = p -> Mathf.absin((Time.time + 30) * 2f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin((Time.time + 20) * 2f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
@@ -4464,6 +4464,89 @@ public class TerraUnitTypes {
                     statusDuration = 30f;
                 }};
             }});
+        }};
+        disease = new CopisUnitType("disease"){{
+            flying = true;
+            speed = 1.7f;
+            rotateSpeed = 4f;
+            drag = 0.05f;
+            accel = 0.06f;
+            hitSize = 16f;
+            health = 2200;
+            armor = 10;
+            engineSize = 4f;
+            engineOffset = 0f;
+            lowAltitude = true;
+            trailLength = 10;
+            constructor = UnitEntity::create;
+            immunities.addAll(TerraStatusEffects.acidCorroded);
+
+            weapons.add(
+                new Weapon("terra-lime-small-compact-launcher"){{
+                    shootSound = Sounds.shootMissile;
+                    x = 32f / 4f;
+                    y = 24f / 4f;
+                    shootY = 2.5f / 4f;
+                    reload = 40f;
+                    inaccuracy = 15f;
+                    velocityRnd = 0.2f;
+                    rotate = true;
+                    rotateSpeed = 3f;
+                    shoot = new ShootAlternate(){{
+                        shots = 3;
+                        shotDelay = 3.333f;
+                        spread = 1.25f;
+                        barrels = 2;
+                    }};
+                    bullet = new MissileBulletType(4.2f, 50){{
+                        width = 10f;
+                        height = 10f;
+                        shrinkY = 0f;
+                        drag = -0.003f;
+                        homingRange = 60f;
+                        scaleKeepVelocity = true;
+                        splashDamageRadius = 3.5f * 8f;
+                        splashDamage = damage * 0.5f;
+                        lifetime = 60f;
+                        trailColor = backColor = TerraPal.limeBack;
+                        frontColor = TerraPal.limeFront;
+                        hitEffect = despawnEffect = TerraFx.acidExplosion;
+                        weaveScale = 4f;
+                        weaveMag = 1f;
+                        puddles = 5;
+                        puddleRange = 3.5f * 8f;
+                        puddleAmount = 16f;
+                        puddleLiquid = TerraLiquids.acid;
+                        status = TerraStatusEffects.acidCorroded;
+                        statusDuration = 60f;
+                    }};
+                }},
+                new Weapon("terra-lime-micro-launcher"){{
+                    shootSound = Sounds.shootMissileLong;
+                    x = 41.5f / 4f;
+                    y = -2f / 4f;
+                    shootY = 1.5f / 4f;
+                    reload = 90f;
+                    rotate = true;
+                    rotateSpeed = 5f;
+                    bullet = new MissileBulletType(7f, 20){{
+                        width = 6f;
+                        height = 8f;
+                        shrinkY = 0f;
+                        drag = 0f;
+                        homingRange = 20f;
+                        scaleKeepVelocity = true;
+                        splashDamage = 0f;
+                        lifetime = 30f;
+                        trailColor = backColor = TerraPal.limeBack;
+                        frontColor = TerraPal.limeFront;
+                        hitEffect = despawnEffect = TerraFx.acidExplosion;
+                        weaveMag = 0f;
+                        status = TerraStatusEffects.virusA;
+                        statusDuration = 300f;
+                    }};
+                }}
+            );
         }};
 
         noise = new CopisUnitType("noise"){{
