@@ -169,6 +169,7 @@ public class TerraStatusEffects{
                 colorFrom = colorTo = color;
                 strokeFrom = inflictRange / 8f / 2f;
                 lifetime = inflictInterval / 2f;
+                interp = Interp.fastSlow;
             }};
         }};
         virusB = new AdvancedStatusEffect("virus-b"){{
@@ -189,6 +190,7 @@ public class TerraStatusEffects{
                 colorFrom = colorTo = color;
                 strokeFrom = inflictRange / 8f / 2f;
                 lifetime = inflictInterval / 2f;
+                interp = Interp.fastSlow;
             }};
         }};
         virusC = new AdvancedStatusEffect("virus-c"){{
@@ -210,6 +212,7 @@ public class TerraStatusEffects{
                 colorFrom = colorTo = color;
                 strokeFrom = inflictRange / 8f / 2f;
                 lifetime = inflictInterval / 2f;
+                interp = Interp.fastSlow;
             }};
         }};
 
@@ -486,6 +489,17 @@ public class TerraStatusEffects{
             //intervalDamage = 386.4f;
             //intervalDamageTime = 95f;
             percentDamage = 1.5f;
+            inflictStatus = this;
+            inflictRange = 10f * 8f;
+            inflictDuration = 3600f;
+            inflictInterval = 30f;
+            inflictIntervalEffect = new WaveEffect(){{
+                sizeTo = inflictRange;
+                colorFrom = colorTo = color;
+                strokeFrom = inflictRange / 8f / 2f;
+                lifetime = inflictInterval / 2f;
+                interp = Interp.fastSlow;
+            }};
             permanent = true;
             init(() -> opposite(deltaImmunized));
         }};
