@@ -27,10 +27,10 @@ public class AdvancedStatusEffect extends StatusEffect{
     public static final Stat movementDamag = new Stat("movementdamage", StatCat.function);
     public static final Stat movementHeal = new Stat("movementheal", StatCat.function);
 
-    public static final Stat inflictRangeStat = new Stat("inflictrange", StatCat.function);
     public static final Stat inflictStatusStat = new Stat("inflictstatus", StatCat.function);
     public static final Stat inflictStatusDurationStat = new Stat("inflictstatusduration", StatCat.function);
     public static final Stat inflictIntervalStat = new Stat("inflictinterval", StatCat.function);
+    public static final Stat inflictRangeStat = new Stat("inflictrange", StatCat.function);
     
     public static final Stat disarmStat = new Stat("terra-disarm", StatCat.general);
     public static final Stat permanentStat = new Stat("terra-permanent", StatCat.general);
@@ -57,7 +57,7 @@ public class AdvancedStatusEffect extends StatusEffect{
     //How long inflict status stays
     public float inflictDuration = 600f;
     //If inflict status inflicting units on the same team
-    public boolean inflictSameTeam = false;
+    public boolean inflictSameTeam = true;
     //In how many ticks inflict will occur
     public float inflictInterval = 60f;
     //Effect when inflict happening
@@ -97,9 +97,9 @@ public class AdvancedStatusEffect extends StatusEffect{
         if(movementDamage < 0) stats.add(movementHeal, -movementDamage * 60f, StatUnit.perSecond);
         if(inflictStatus != null){
             stats.add(inflictStatusStat, (inflictStatus.hasEmoji() ? inflictStatus.emoji() : "") + "[accent]" + inflictStatus.localizedName + "[]");
-            stats.add(inflictStatusDurationStat, Strings.autoFixed(60f / inflictDuration, 2), StatUnit.seconds);
-            stats.add(inflictIntervalStat, Strings.autoFixed(60f / inflictInterval, 2), StatUnit.perSecond);
-            stats.add(inflictRangeStat, Strings.autoFixed(inflictRange / tilesize, 2), StatUnit.blocks);
+            stats.add(inflictStatusDurationStat, inflictDuration / 60f, StatUnit.seconds);
+            stats.add(inflictIntervalStat, inflictInterval / 60f, StatUnit.perSecond);
+            stats.add(inflictRangeStat, inflictRange / tilesize, StatUnit.blocks);
         }
         if(disarm) stats.add(disarmStat, disarm);
         if(permanent) stats.add(permanentStat, permanent);
@@ -151,38 +151,34 @@ public class AdvancedStatusEffect extends StatusEffect{
         }
 
         if(inflictStatus != null){
-            if(unit.hasEffect(inflictStatus)){
-                inflictTimer.remove(unit, 0f);
-            } else {
-                float t = inflictTimer.get(unit, 0f);
-                if(t <= 0f){
-                    if(inflictSameTeam){
-                        Units.nearby(unit.team, unit.x, unit.y, inflictRange, u -> {
-                            if(u != unit && !u.hasEffect(inflictStatus)){
-                                u.apply(inflictStatus, inflictDuration);
-                                if(inflictEffect != Fx.none && !Vars.headless && !u.inFogTo(Vars.player.team())){
-                                    inflictEffect.at(u.x, u.y, 0, inflictEffectStatusColor ? inflictStatus.color : color, parentizeInflictEffect ? u : null);
-                                }
+            float t = inflictTimer.get(unit, 0f);
+            if(t <= 0f){
+                if(inflictSameTeam){
+                    Units.nearby(unit.team, unit.x, unit.y, inflictRange, u -> {
+                        if(u != unit && !u.hasEffect(inflictStatus)){
+                            u.apply(inflictStatus, inflictDuration);
+                            if(inflictEffect != Fx.none && !Vars.headless && !u.inFogTo(Vars.player.team())){
+                                inflictEffect.at(u.x, u.y, 0, inflictEffectStatusColor ? inflictStatus.color : color, parentizeInflictEffect ? u : null);
                             }
-                        });
-                    }else{
-                        Units.nearbyEnemies(unit.team, unit.x, unit.y, inflictRange, u -> {
-                            if(!u.hasEffect(inflictStatus)){
-                                u.apply(inflictStatus, inflictDuration);
-                                if(inflictEffect != Fx.none && !Vars.headless && !u.inFogTo(Vars.player.team())){
-                                    inflictEffect.at(u.x, u.y, 0, inflictEffectStatusColor ? inflictStatus.color : color, parentizeInflictEffect ? u : null);
-                                }
+                        }
+                    });
+                }else{
+                    Units.nearbyEnemies(unit.team, unit.x, unit.y, inflictRange, u -> {
+                        if(!u.hasEffect(inflictStatus)){
+                            u.apply(inflictStatus, inflictDuration);
+                            if(inflictEffect != Fx.none && !Vars.headless && !u.inFogTo(Vars.player.team())){
+                                inflictEffect.at(u.x, u.y, 0, inflictEffectStatusColor ? inflictStatus.color : color, parentizeInflictEffect ? u : null);
                             }
-                        });
-                    }
-                    if(inflictIntervalEffect != Fx.none && !Vars.headless){
-                        inflictIntervalEffect.at(unit.x, unit.y, 0, color, parentizeEffect ? unit : null);
-                    }
-                    inflictTimer.remove(unit, 0f);
-                } else {
-                    t -= Time.delta;
-                    inflictTimer.put(unit, t);
+                        }
+                    });
                 }
+                if(inflictIntervalEffect != Fx.none && !Vars.headless){
+                    inflictIntervalEffect.at(unit.x, unit.y, 0, color, parentizeEffect ? unit : null);
+                }
+                t = inflictInterval;
+            } else {
+                t -= Time.delta;
+                inflictTimer.put(unit, t);
             }
         }
         
