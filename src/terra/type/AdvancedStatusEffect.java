@@ -151,7 +151,7 @@ public class AdvancedStatusEffect extends StatusEffect{
         }
 
         if(inflictStatus != null){
-            float t = inflictTimer.get(unit, 0f);
+            float t = inflictTimer.get(unit, inflictInterval);
             if(t <= 0f){
                 if(inflictSameTeam){
                     Units.nearby(unit.team, unit.x, unit.y, inflictRange, u -> {
@@ -178,8 +178,8 @@ public class AdvancedStatusEffect extends StatusEffect{
                 t = inflictInterval;
             } else {
                 t -= Time.delta;
-                inflictTimer.put(unit, t);
             }
+            inflictTimer.put(unit, t);
         }
         
         if(instakill) unit.kill();
