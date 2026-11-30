@@ -180,7 +180,7 @@ public class TerraStatusEffects{
             movementDamage = 10f / 60f;
             effectChance = 0.075f;
             effect = Fx.hitSquaresColor;
-            inflictStatus = virusA;
+            inflictStatus = this;
             inflictRange = 6f * 8f;
             inflictDuration = 450f;
             inflictInterval = 105f;
@@ -190,7 +190,6 @@ public class TerraStatusEffects{
                 strokeFrom = inflictRange / 8f / 2f;
                 lifetime = inflictInterval / 2f;
             }};
-            init(() -> opposite(virusA));
         }};
         virusC = new AdvancedStatusEffect("virus-c"){{
             color = Color.valueOf("9fce5a");
@@ -202,7 +201,7 @@ public class TerraStatusEffects{
             movementDamage = 20f / 60f;
             effectChance = 0.1f;
             effect = new MultiEffect(Fx.hitSquaresColor, Fx.hitBulletColor);
-            inflictStatus = virusB;
+            inflictStatus = this;
             inflictRange = 8f * 8f;
             inflictDuration = 600f;
             inflictInterval = 120f;
@@ -212,7 +211,6 @@ public class TerraStatusEffects{
                 strokeFrom = inflictRange / 8f / 2f;
                 lifetime = inflictInterval / 2f;
             }};
-            init(() -> opposite(virusA, virusB));
         }};
 
         singularEvaporation = new StatusEffect("singular-evaporation"){{
