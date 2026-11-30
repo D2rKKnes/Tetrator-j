@@ -4472,7 +4472,7 @@ public class TerraUnitTypes {
             drag = 0.05f;
             accel = 0.06f;
             hitSize = 19f;
-            health = 2500;
+            health = 3000;
             armor = 12;
             engineSize = 4.25f;
             engineOffset = 1f;
@@ -4546,8 +4546,6 @@ public class TerraUnitTypes {
                         weaveMag = 0f;
                         status = TerraStatusEffects.virusA;
                         statusDuration = 300f;
-                        sticky = true;
-                        stickyExtraLifetime = 30f;
                         blockArmorMultiplier = 1.5f;
                     }};
                 }}
