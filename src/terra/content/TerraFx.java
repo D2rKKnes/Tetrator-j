@@ -44,7 +44,7 @@ public class TerraFx {
         Draw.color(Color.white, TerraPal.violetFront, e.fin());
         stroke(1.5f * e.fout());
     
-        randLenVectors(e.id, 12, 16f * e.fin(), 90, 7.5f, (x, y) -> {
+        randLenVectors(e.id, 9, 16f * e.fin(), 90, 7.5f, (x, y) -> {
             lineAngle(e.x + x, e.y + y, Mathf.angle(x, y), e.fslope() * 6f + 0.5f);
         });
     }),
@@ -83,6 +83,9 @@ public class TerraFx {
         e.scaled(6, i -> {
             stroke(3f * i.fout());
             Lines.circle(e.x, e.y, 3f + i.fin() * 15f);
+        });
+        randLenVectors(e.id, 6, 2f + 23f * e.finpow(), (x, y) -> {
+            Fill.circle(e.x + x, e.y + y, e.fout() * 4f + 0.5f);
         });
         color(TerraPal.limeBack);
         randLenVectors(e.id, 3, 2f + 23f * e.finpow(), (x, y) -> {
