@@ -42,7 +42,7 @@ public class TerraStatusEffects{
     energyOverload, zapped, singularEvaporation, impactStun, radited, extinction, crystalization, graviforce, graviforce2,
     warped, warpPower, warpHell, shockwaveImpact, hyperdrive, delta32, deltaImmunized, purification, anviled, quantumBeam,
     regeneration, superRegeneration, shieldRegen, shieldDamage, speedup, instantDeath, leadCorroded, ending, sunBurn,
-    acidCorroded, 
+    acidCorroded, virusA, virusB, virusC, suppressed, 
     
     common, uncommon, rare, epic, legendary, mythical;
     
@@ -151,6 +151,68 @@ public class TerraStatusEffects{
             movementDamage = 20f / 60f;
             effectChance = 0.1f;
             effect = Fx.corrosionVapor;
+        }};
+
+        virusA = new AdvancedStatusEffect("virus-a"){{
+            color = Color.valueOf("9fce5a");
+            healthMultiplier = 0.95f;
+            damageMultiplier = 0.9f;
+            movementDamage = 5f / 60f;
+            effectChance = 0.05f;
+            effect = Fx.hitBulletColor;
+            inflictStatus = this;
+            inflictRange = 4f * 8f;
+            inflictDuration = 300f;
+            inflictInterval = 90f;
+            inflictIntervalEffect = new WaveEffect(){{
+                sizeTo = inflictRange;
+                colorFrom = colorTo = color;
+                strokeFrom = inflictRange / 8f / 2f;
+                lifetime = inflictInterval / 2f;
+            }};
+        }};
+        virusB = new AdvancedStatusEffect("virus-b"){{
+            color = Color.valueOf("9fce5a");
+            healthMultiplier = 0.85f;
+            damageMultiplier = 0.8f;
+            speedMultiplier = 0.9f;
+            damage = 5f / 60f;
+            movementDamage = 10f / 60f;
+            effectChance = 0.075f;
+            effect = Fx.hitSquaresColor;
+            inflictStatus = virusA;
+            inflictRange = 6f * 8f;
+            inflictDuration = 450f;
+            inflictInterval = 105f;
+            inflictIntervalEffect = new WaveEffect(){{
+                sizeTo = inflictRange;
+                colorFrom = colorTo = color;
+                strokeFrom = inflictRange / 8f / 2f;
+                lifetime = inflictInterval / 2f;
+            }};
+            init(() -> opposite(virusA));
+        }};
+        virusC = new AdvancedStatusEffect("virus-c"){{
+            color = Color.valueOf("9fce5a");
+            healthMultiplier = 0.7f;
+            damageMultiplier = 0.55f;
+            speedMultiplier = 0.75f;
+            reloadMultiplier = 0.85f;
+            damage = 10f / 60f;
+            movementDamage = 20f / 60f;
+            effectChance = 0.1f;
+            effect = new MultiEffect(Fx.hitSquaresColor, Fx.hitBulletColor);
+            inflictStatus = virusB;
+            inflictRange = 8f * 8f;
+            inflictDuration = 600f;
+            inflictInterval = 120f;
+            inflictIntervalEffect = new WaveEffect(){{
+                sizeTo = inflictRange;
+                colorFrom = colorTo = color;
+                strokeFrom = inflictRange / 8f / 2f;
+                lifetime = inflictInterval / 2f;
+            }};
+            init(() -> opposite(virusA, virusB));
         }};
 
         singularEvaporation = new StatusEffect("singular-evaporation"){{
