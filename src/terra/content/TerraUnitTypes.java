@@ -4314,7 +4314,7 @@ public class TerraUnitTypes {
                         }},
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup.delay(0.5f);
-                            heatProgress = p -> Mathf.absin((Time.time + 20) * 2f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin((Time.time + 10) * 2f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
@@ -4471,11 +4471,11 @@ public class TerraUnitTypes {
             rotateSpeed = 4f;
             drag = 0.05f;
             accel = 0.06f;
-            hitSize = 16f;
+            hitSize = 18f;
             health = 2200;
             armor = 10;
             engineSize = 4f;
-            engineOffset = 0f;
+            engineOffset = 1f;
             lowAltitude = true;
             trailLength = 10;
             constructor = UnitEntity::create;
@@ -4495,7 +4495,7 @@ public class TerraUnitTypes {
                     shoot = new ShootAlternate(){{
                         shots = 3;
                         shotDelay = 3.333f;
-                        spread = 1.25f;
+                        spread = 2.5f;
                         barrels = 2;
                     }};
                     bullet = new MissileBulletType(4.2f, 50){{
@@ -4505,7 +4505,7 @@ public class TerraUnitTypes {
                         drag = -0.003f;
                         homingRange = 60f;
                         scaleKeepVelocity = true;
-                        splashDamageRadius = 3.5f * 8f;
+                        splashDamageRadius = 3f * 8f;
                         splashDamage = damage * 0.5f;
                         lifetime = 60f;
                         trailColor = backColor = TerraPal.limeBack;
@@ -4514,7 +4514,7 @@ public class TerraUnitTypes {
                         weaveScale = 4f;
                         weaveMag = 1f;
                         puddles = 5;
-                        puddleRange = 3.5f * 8f;
+                        puddleRange = 3.25f * 8f;
                         puddleAmount = 16f;
                         puddleLiquid = TerraLiquids.acid;
                         status = TerraStatusEffects.acidCorroded;
@@ -4529,7 +4529,7 @@ public class TerraUnitTypes {
                     reload = 90f;
                     rotate = true;
                     rotateSpeed = 5f;
-                    bullet = new MissileBulletType(7f, 20){{
+                    bullet = new MissileBulletType(7f, 25){{
                         width = 6f;
                         height = 8f;
                         shrinkY = 0f;
@@ -4538,9 +4538,9 @@ public class TerraUnitTypes {
                         scaleKeepVelocity = true;
                         splashDamage = 0f;
                         lifetime = 30f;
-                        trailColor = backColor = TerraPal.limeBack;
-                        frontColor = TerraPal.limeFront;
-                        hitEffect = despawnEffect = TerraFx.acidExplosion;
+                        trailColor = backColor = TerraPal.limeFront;
+                        frontColor = Color.white;
+                        hitEffect = despawnEffect = TerraFx.acidExplosionAlt;
                         weaveMag = 0f;
                         status = TerraStatusEffects.virusA;
                         statusDuration = 300f;
