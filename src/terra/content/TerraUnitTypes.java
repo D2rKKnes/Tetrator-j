@@ -4314,7 +4314,7 @@ public class TerraUnitTypes {
                         }},
                         new RegionPart("-spine"){{
                             progress = PartProgress.warmup.delay(0.5f);
-                            heatProgress = p -> Mathf.absin((Time.time + 10) * 2f, 7f, 1f);
+                            heatProgress = p -> Mathf.absin((Time.time + 8) * 2f, 7f, 1f);
                             mirror = true;
                             layerOffset = -0.01f;
                             heatLayerOffset = 0.005f;
@@ -4471,13 +4471,13 @@ public class TerraUnitTypes {
             rotateSpeed = 4f;
             drag = 0.05f;
             accel = 0.06f;
-            hitSize = 18f;
-            health = 2200;
-            armor = 10;
-            engineSize = 4f;
+            hitSize = 19f;
+            health = 2500;
+            armor = 12;
+            engineSize = 4.25f;
             engineOffset = 1f;
             lowAltitude = true;
-            trailLength = 10;
+            trailLength = 11;
             constructor = UnitEntity::create;
             immunities.addAll(TerraStatusEffects.acidCorroded);
 
@@ -4498,7 +4498,7 @@ public class TerraUnitTypes {
                         spread = 2.5f;
                         barrels = 2;
                     }};
-                    bullet = new MissileBulletType(4.2f, 50){{
+                    bullet = new MissileBulletType(4.2f, 55){{
                         width = 10f;
                         height = 10f;
                         shrinkY = 0f;
@@ -4514,11 +4514,12 @@ public class TerraUnitTypes {
                         weaveScale = 4f;
                         weaveMag = 1f;
                         puddles = 5;
-                        puddleRange = 3.25f * 8f;
+                        puddleRange = 3.5f * 8f;
                         puddleAmount = 16f;
                         puddleLiquid = TerraLiquids.acid;
                         status = TerraStatusEffects.acidCorroded;
                         statusDuration = 60f;
+                        armorMultiplier = 0.8f;
                     }};
                 }},
                 new Weapon("terra-lime-micro-launcher"){{
@@ -4527,9 +4528,10 @@ public class TerraUnitTypes {
                     y = -2f / 4f;
                     shootY = 1.5f / 4f;
                     reload = 90f;
+                    recoil = 0.75f;
                     rotate = true;
                     rotateSpeed = 5f;
-                    bullet = new MissileBulletType(7f, 25){{
+                    bullet = new MissileBulletType(6.5f, 20){{
                         width = 6f;
                         height = 8f;
                         shrinkY = 0f;
@@ -4544,6 +4546,9 @@ public class TerraUnitTypes {
                         weaveMag = 0f;
                         status = TerraStatusEffects.virusA;
                         statusDuration = 300f;
+                        sticky = true;
+                        stickyExtraLifetime = 30f;
+                        blockArmorMultiplier = 1.5f;
                     }};
                 }}
             );
