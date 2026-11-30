@@ -15,6 +15,8 @@ import mindustry.graphics.*;
 import mindustry.graphics.MultiPacker.*;
 import mindustry.world.meta.*;
 
+import static mindustry.Vars.tilesize;
+
 public class AdvancedStatusEffect extends StatusEffect{
     public static final Stat dragStat = new Stat("terra-drag");
     public static final Stat removeDamag = new Stat("removedamage", StatCat.function);
@@ -94,10 +96,10 @@ public class AdvancedStatusEffect extends StatusEffect{
         if(movementDamage > 0) stats.add(movementDamag, movementDamage * 60f, StatUnit.perSecond);
         if(movementDamage < 0) stats.add(movementHeal, -movementDamage * 60f, StatUnit.perSecond);
         if(inflictStatus != null){
-            stats.add(inflictStatusStat, inflictStatus);
-            stats.add(inflictStatusDurationStat, inflictDuration / 60f, StatUnit.seconds);
-            stats.add(inflictIntervalStat, inflictInterval / 60f, StatUnit.perSecond);
-            stats.add(inflictRangeStat, inflictRange / 8f, StatUnit.blocks);
+            stats.add(inflictStatusStat, (inflictStatus.hasEmoji() ? inflictStatus.emoji() : "") + "[accent]" + inflictStatus.localizedName + "[]");
+            stats.add(inflictStatusDurationStat, Strings.autoFixed(60f / inflictDuration, 2), StatUnit.seconds);
+            stats.add(inflictIntervalStat, Strings.autoFixed(60f / inflictInterval, 2), StatUnit.perSecond);
+            stats.add(inflictRangeStat, Strings.autoFixed(inflictRange / tilesize, 2), StatUnit.blocks);
         }
         if(disarm) stats.add(disarmStat, disarm);
         if(permanent) stats.add(permanentStat, permanent);
