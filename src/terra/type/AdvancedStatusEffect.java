@@ -24,6 +24,12 @@ public class AdvancedStatusEffect extends StatusEffect{
     public static final Stat shieldCap = new Stat("shieldhealcap", StatCat.function);
     public static final Stat movementDamag = new Stat("movementdamage", StatCat.function);
     public static final Stat movementHeal = new Stat("movementheal", StatCat.function);
+
+    public static final Stat inflictRangeStat = new Stat("inflictrange", StatCat.function);
+    public static final Stat inflictStatusStat = new Stat("inflictstatus", StatCat.function);
+    public static final Stat inflictStatusDurationStat = new Stat("inflictstatusduration", StatCat.function);
+    public static final Stat inflictIntervalStat = new Stat("inflictinterval", StatCat.function);
+    
     public static final Stat disarmStat = new Stat("terra-disarm", StatCat.general);
     public static final Stat permanentStat = new Stat("terra-permanent", StatCat.general);
     public static final Stat instantDeath = new Stat("instantdeath", StatCat.general);
@@ -41,10 +47,31 @@ public class AdvancedStatusEffect extends StatusEffect{
     public float shieldHealCap = 500f;
     //Effect when status removed
     public Effect removeEffect = Fx.none;
+    
+    //Status effect that inflicts to nearby units
+    public StatusEffect inflictStatus;
+    //Range of status inflict
+    public float inflictRange = 80f;
+    //How long inflict status stays
+    public float inflictDuration = 600f;
+    //If inflict status inflicting units on the same team
+    public boolean inflictSameTeam = false;
+    //In how many ticks inflict will occur
+    public float inflictInterval = 60f;
+    //Effect when inflict happening
+    public Effect inflictIntervalEffect = Fx.none;
+    //Effect on inflicted unit
+    public Effect inflictEffect = Fx.none;
+    //If true inflict effect will folow inflicted unit
+    public boolean parentizeInflictEffect = false;
+    //If true inflict effect will use inflict status color instead of parent color
+    public boolean inflictEffectStatusColor = true;
+    
     //When true, any unit will die instantly
     public boolean instakill = false;
     
     protected ObjectFloatMap<Unit> shieldTimer = new ObjectFloatMap<>();
+    protected ObjectFloatMap<Unit> inflictTimer = new ObjectFloatMap<>();
 
     public AdvancedStatusEffect(String name){
         super(name);
@@ -66,6 +93,12 @@ public class AdvancedStatusEffect extends StatusEffect{
         }
         if(movementDamage > 0) stats.add(movementDamag, movementDamage * 60f, StatUnit.perSecond);
         if(movementDamage < 0) stats.add(movementHeal, -movementDamage * 60f, StatUnit.perSecond);
+        if(inflictStatus != null){
+            stats.add(inflictStatusStat, inflictStatus);
+            stats.add(inflictStatusDurationStat, inflictDuration / 60f, StatUnit.seconds);
+            stats.add(inflictIntervalStat, inflictInterval / 60f, StatUnit.perSecond);
+            stats.add(inflictRangeStat, inflictRange / 8f, StatUnit.blocks);
+        }
         if(disarm) stats.add(disarmStat, disarm);
         if(permanent) stats.add(permanentStat, permanent);
         if(instakill) stats.add(instantDeath, instakill);
@@ -84,6 +117,7 @@ public class AdvancedStatusEffect extends StatusEffect{
         }else if(percentDamage < 0){ //heal unit
             unit.heal(unit.maxHealth * (-1f * ((percentDamage / 100f) / 60)) * Time.delta);
         }
+        
         if(shieldDamage > 0 && unit.shield > 0){
             unit.shield = Math.max(0, unit.shield - shieldDamage);
         }else if(shieldDamage < 0 && unit.shield < shieldHealCap){
@@ -107,17 +141,57 @@ public class AdvancedStatusEffect extends StatusEffect{
                 }
             }
         }
+        
         if(movementDamage > 0 && unit.vel.len() > 0.1f){
             unit.damageContinuousPierce(movementDamage);
         }else if(movementDamage < 0 && unit.vel.len() > 0.1f){ //heal unit
             unit.heal(-1 * movementDamage * Time.delta);
         }
+
+        if(inflictStatus != null){
+            if(unit.hasEffect(inflictStatus)){
+                inflictTimer.remove(unit);
+            } else {
+                float t = inflictTimer.get(unit, 0f);
+                if(t <= 0f){
+                    if(inflictSameTeam){
+                        Units.nearby(unit.team, unit.x, unit.y, inflictRange, u -> {
+                            if(u != unit && !u.hasEffect(inflictStatus)){
+                                u.apply(inflictStatus, inflictDuration);
+                                if(inflictEffect != Fx.none && !Vars.headless && !u.inFogTo(Vars.player.team())){
+                                    inflictEffect.at(u.x, u.y, 0, inflictEffectStatusColor ? inflictStatus.color : color, parentizeInflictEffect ? u : null);
+                                }
+                            }
+                        });
+                    }else{
+                        Units.nearbyEnemies(unit.team, unit.x, unit.y, inflictRange, u -> {
+                            if(!u.hasEffect(inflictStatus)){
+                                u.apply(inflictStatus, inflictDuration);
+                                if(inflictEffect != Fx.none && !Vars.headless && !u.inFogTo(Vars.player.team())){
+                                    inflictEffect.at(u.x, u.y, 0, inflictEffectStatusColor ? inflictStatus.color : color, parentizeInflictEffect ? u : null);
+                                }
+                            }
+                        });
+                    }
+                    if(inflictIntervalEffect != Fx.none && !Vars.headless){
+                        inflictIntervalEffect.at(unit.x, unit.y, 0, color, parentizeEffect ? unit : null);
+                    }
+                    inflictTimer.remove(unit);
+                } else {
+                    t -= Time.delta;
+                    inflictTimer.put(unit, t);
+                }
+            }
+        }
+        
         if(instakill) unit.kill();
     }
 
     @Override
     public void onRemoved(Unit unit){
         super.onRemoved(unit);
+        inflictTimer.remove(unit, 0f);
+        shieldTimer.remove(unit, 0f);
         if(removeDamage > 0){
             unit.damageContinuousPierce(removeDamage);
         }else if(removeDamage < 0){ //heal unit
