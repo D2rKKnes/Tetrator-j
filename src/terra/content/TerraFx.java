@@ -84,11 +84,11 @@ public class TerraFx {
             stroke(3f * i.fout());
             Lines.circle(e.x, e.y, 3f + i.fin() * 15f);
         });
-        randLenVectors(e.id, 6, 2f + 23f * e.finpow(), (x, y) -> {
+        randLenVectors(e.id, 5, 2f + 23f * e.finpow(), (x, y) -> {
             Fill.circle(e.x + x, e.y + y, e.fout() * 4f + 0.5f);
         });
         color(TerraPal.limeBack);
-        randLenVectors(e.id, 3, 2f + 23f * e.finpow(), (x, y) -> {
+        randLenVectors(e.id + 7, 3, 2f + 23f * e.finpow(), (x, y) -> {
             Fill.circle(e.x + x, e.y + y, e.fout() * 4f + 0.5f);
         });
         Drawf.light(e.x, e.y, 45f, TerraPal.limeFront, 0.8f * e.fout());
