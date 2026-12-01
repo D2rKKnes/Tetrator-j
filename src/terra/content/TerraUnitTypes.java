@@ -4557,7 +4557,7 @@ public class TerraUnitTypes {
             engineColor = trailColor = TerraPal.limeFront;
             engineLayer = Layer.effect;
             engineSize = 1.4f;
-            engineOffset = 2.5f;
+            engineOffset = 3f;
             rotateSpeed = 5f;
             trailLength = 7;
             missileAccelTime = 0f;
@@ -4584,25 +4584,15 @@ public class TerraUnitTypes {
                 deathExplosionEffect = Fx.massiveExplosion;
                 shootOnDeath = true;
                 shake = 2f;
-                bullet = new ExplosionBulletType(98f, 7f * 8){{
+                bullet = new ExplosionBulletType(88f, 7f * 8){{
                     hitColor = TerraPal.limeFront;
                     shootEffect = new WrapEffect(Fx.shootQuellPulse, hitColor);
                     collidesAir = true;
-                    buildingDamageMultiplier = 3f;
-                    fragBullets = 12;
-                    fragBullet = new BasicBulletType(5f, 38){{
-                        width = 9f;
-                        height = 11f;
-                        shrinkY = 0f;
-                        lifetime = 40f;
-                        trailWidth = 0.7f;
-                        trailLength = 5;
-                        trailColor = backColor = TerraPal.limeFront;
-                        frontColor = Color.white;
-                        hitEffect = despawnEffect = Fx.hitBulletColor;
-                        status = StatusEffects.slow;
-                        statusDuration = 120f;
-                    }};
+                    buildingDamageMultiplier = 2.5f;
+                    puddles = 3;
+                    puddleRange = 2f * 8f;
+                    puddleAmount = 17f;
+                    puddleLiquid = TerraLiquids.acid;
                 }};
             }});
         }};
@@ -4612,11 +4602,11 @@ public class TerraUnitTypes {
             rotateSpeed = 3f;
             drag = 0.05f;
             accel = 0.06f;
-            hitSize = 35f;
+            hitSize = 32f;
             health = 10000;
             armor = 20;
-            engineSize = 6f;
-            engineOffset = 1f;
+            engineSize = 5.8f;
+            engineOffset = 1.5f;
             lowAltitude = true;
             trailLength = 14;
             constructor = UnitEntity::create;
@@ -4628,7 +4618,7 @@ public class TerraUnitTypes {
                     y = 43f / 4f;
                     shootY = 0f;
                     shootSound = Sounds.shootMissileSmall;
-                    reload = 35f;
+                    reload = 45f;
                     rotate = true;
                     rotationLimit = 10f;
                     rotateSpeed = 1f;
@@ -4650,7 +4640,7 @@ public class TerraUnitTypes {
                     x = 39f / 4f;
                     y = 32f / 4f;
                     shootY = 8.5f / 4f;
-                    reload = 80f;
+                    reload = 130f;
                     inaccuracy = 10f;
                     velocityRnd = 0.2f;
                     rotate = true;
@@ -4661,20 +4651,22 @@ public class TerraUnitTypes {
                         spread = 27f / 4f;
                         barrels = 3;
                     }};
-                    bullet = new MissileBulletType(3.8f, 95, "missile-large"){{
-                        width = 14f;
-                        height = 13f;
+                    bullet = new MissileBulletType(3.8f, 75, "missile-large"){{
+                        width = 11f;
+                        height = 9f;
                         shrinkY = 0f;
+                        trailWidth = 3f;
+                        trailLength = 5;
                         drag = -0.004f;
                         homingRange = 90f;
                         scaleKeepVelocity = true;
                         splashDamageRadius = 5f * 8f;
-                        splashDamage = damage * 0.5f;
+                        splashDamage = damage * 0.65f;
                         lifetime = 80f;
                         trailColor = backColor = TerraPal.limeBack;
                         frontColor = TerraPal.limeFront;
                         hitEffect = despawnEffect = TerraFx.acidExplosion;
-                        weaveScale = 4f;
+                        weaveScale = 3f;
                         weaveMag = 1f;
                         puddles = 7;
                         puddleRange = 6f * 8f;
@@ -4700,7 +4692,7 @@ public class TerraUnitTypes {
                         height = 11f;
                         shrinkY = 0f;
                         lifetime = 20f;
-                        trailWidth = 0.5f;
+                        trailWidth = 1.2f;
                         trailLength = 3;
                         trailColor = backColor = TerraPal.limeFront;
                         frontColor = Color.white;
