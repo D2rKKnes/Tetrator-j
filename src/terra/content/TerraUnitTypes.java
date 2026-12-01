@@ -68,7 +68,7 @@ public class TerraUnitTypes {
     //pink copis
     glow, shine, aureole, radiance, 
     //lime copis
-    fever, disease, pandemic, plague, 
+    fever, disease, pandemicMissile, pandemic, plagueMissile, plague, 
     //red copis
     noise, push, shake, aftershock,
     dart, arrow,
@@ -4589,7 +4589,7 @@ public class TerraUnitTypes {
                     shootEffect = new WrapEffect(Fx.shootQuellPulse, hitColor);
                     collidesAir = true;
                     buildingDamageMultiplier = 3f;
-                    fragBullets = 12f;
+                    fragBullets = 12;
                     fragBullet = new BasicBulletType(5f, 38){{
                         width = 9f;
                         height = 11f;
