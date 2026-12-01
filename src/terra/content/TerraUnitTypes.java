@@ -4550,7 +4550,7 @@ public class TerraUnitTypes {
         pandemicMissile = new MissileUnitType("pandemic-missile"){{
             speed = 5f;
             maxRange = 6f;
-            lifetime = 90f;
+            lifetime = 70f;
             hitSize = 8f;
             outlineColor = TerraPal.copisOutline;
             healColor = TerraPal.pinkFront;
@@ -4591,7 +4591,7 @@ public class TerraUnitTypes {
                     buildingDamageMultiplier = 2.5f;
                     puddles = 3;
                     puddleRange = 2f * 8f;
-                    puddleAmount = 17f;
+                    puddleAmount = 30f;
                     puddleLiquid = TerraLiquids.acid;
                 }};
             }});
@@ -4665,7 +4665,7 @@ public class TerraUnitTypes {
                         lifetime = 80f;
                         trailColor = backColor = TerraPal.limeBack;
                         frontColor = TerraPal.limeFront;
-                        hitEffect = despawnEffect = TerraFx.acidExplosion;
+                        hitEffect = despawnEffect = TerraFx.acidExplosionBig;
                         weaveScale = 3f;
                         weaveMag = 1f;
                         puddles = 7;
