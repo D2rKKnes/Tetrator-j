@@ -78,6 +78,21 @@ public class TerraFx {
         });
         Drawf.light(e.x, e.y, 45f, TerraPal.limeFront, 0.8f * e.fout());
     }),
+    acidExplosionBig = new Effect(60, e -> {
+        color(TerraPal.limeFront);
+        e.scaled(6, i -> {
+            stroke(3f * i.fout());
+            Lines.circle(e.x, e.y, 3f + i.fin() * 45f);
+        });
+        color(TerraPal.limeBack);
+        randLenVectors(e.id, 18, 2f + 23f * e.finpow(), (x, y) -> {
+            Fill.circle(e.x + x, e.y + y, e.fout() * 9f + 0.5f);
+        });
+        randLenVectors(e.id + 1, 6, 1f + 23f * e.finpow(), (x, y) -> {
+            lineAngle(e.x + x, e.y + y, Mathf.angle(x, y), 1f + e.fout() * 3f);
+        });
+        Drawf.light(e.x, e.y, 55f, TerraPal.limeFront, 0.8f * e.fout());
+    }),
     acidExplosionAlt = new Effect(50, e -> {
         color(TerraPal.limeFront);
         e.scaled(6, i -> {
@@ -89,7 +104,7 @@ public class TerraFx {
         });
         color(TerraPal.limeBack);
         randLenVectors(e.id + 7, 3, 2f + 23f * e.finpow(), (x, y) -> {
-            Fill.circle(e.x + x, e.y + y, e.fout() * 4f + 0.5f);
+            Fill.circle(e.x + x, e.y + y, e.fout() * 5f + 0.5f);
         });
         Drawf.light(e.x, e.y, 45f, TerraPal.limeFront, 0.8f * e.fout());
     }),
