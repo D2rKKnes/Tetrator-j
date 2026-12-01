@@ -3745,10 +3745,8 @@ public class TerraUnitTypes {
 
             weapons.add(
                 new Weapon("terra-violet-large-mount"){{
-                    shootSound = Sounds.shootArc;
+                    shootSound = TerraSounds.shootChain;
                     shootSoundVolume = 1.1f;
-                    soundPitchMin = 0.2f;
-                    soundPitchMax = 0.4f;
                     //chargeSound = Sounds.chargeVela;
                     x = 43f / 4f;
                     y = 22f / 4f;
@@ -3792,7 +3790,7 @@ public class TerraUnitTypes {
                         width = 7;
                         shootEffect = new MultiEffect(Fx.colorSparkBig, Fx.shootBigColor);
                         hitEffect = Fx.hitBulletColor;
-                        hitSoundPitch = 0.3f;
+                        hitSound = TerraSounds.shootChain;
                         hitSoundVolume = 0.3f;
                         arc = 0.15f;
                         targetRange = 50;
@@ -3867,8 +3865,6 @@ public class TerraUnitTypes {
                 }},
                 new Weapon("terra-large-tesla-mount"){{
                     shootSound = TerraSounds.shootFastLaser;
-                    soundPitchMin = 0.4f;
-                    soundPitchMax = 0.5f;
                     x = 0f;
                     y = -2f;
                     shootY = 0f;
