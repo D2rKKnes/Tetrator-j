@@ -3746,7 +3746,7 @@ public class TerraUnitTypes {
             weapons.add(
                 new Weapon("terra-violet-large-mount"){{
                     shootSound = TerraSounds.shootChain;
-                    shootSoundVolume = 1.1f;
+                    shootSoundVolume = 0.5f;
                     //chargeSound = Sounds.chargeVela;
                     x = 43f / 4f;
                     y = 22f / 4f;
@@ -4543,6 +4543,186 @@ public class TerraUnitTypes {
                         status = TerraStatusEffects.virusA;
                         statusDuration = 300f;
                         blockArmorMultiplier = 1.5f;
+                    }};
+                }}
+            );
+        }};
+        pandemicMissile = new MissileUnitType("pandemic-missile"){{
+            speed = 5f;
+            maxRange = 6f;
+            lifetime = 90f;
+            hitSize = 8f;
+            outlineColor = TerraPal.copisOutline;
+            healColor = TerraPal.pinkFront;
+            engineColor = trailColor = TerraPal.limeFront;
+            engineLayer = Layer.effect;
+            engineSize = 1.4f;
+            engineOffset = 2.5f;
+            rotateSpeed = 5f;
+            trailLength = 7;
+            missileAccelTime = 0f;
+            lowAltitude = true;
+            loopSound = Sounds.loopMissileTrail;
+            loopSoundVolume = 0.2f;
+            deathSound = Sounds.explosionMissile;
+            targetAir = true;
+            targetUnderBlocks = false;
+
+            fogRadius = 6f;
+
+            health = 500;
+            armor = 6;
+            hidden = false;
+            immunities.addAll(StatusEffects.burning, StatusEffects.melting, TerraStatusEffects.sunBurn, 
+                              StatusEffects.corroded, TerraStatusEffects.leadCorroded, TerraStatusEffects.acidCorroded, 
+                              TerraStatusEffects.virusA);
+
+            weapons.add(new Weapon(){{
+                shootCone = 360f;
+                mirror = false;
+                reload = 1f;
+                deathExplosionEffect = Fx.massiveExplosion;
+                shootOnDeath = true;
+                shake = 2f;
+                bullet = new ExplosionBulletType(98f, 7f * 8){{
+                    hitColor = TerraPal.limeFront;
+                    shootEffect = new WrapEffect(Fx.shootQuellPulse, hitColor);
+                    collidesAir = true;
+                    buildingDamageMultiplier = 3f;
+                    fragBullets = 12f;
+                    fragBullet = new BasicBulletType(5f, 38){{
+                        width = 9f;
+                        height = 11f;
+                        shrinkY = 0f;
+                        lifetime = 40f;
+                        trailWidth = 0.7f;
+                        trailLength = 5;
+                        trailColor = backColor = TerraPal.limeFront;
+                        frontColor = Color.white;
+                        hitEffect = despawnEffect = Fx.hitBulletColor;
+                        status = StatusEffects.slow;
+                        statusDuration = 120f;
+                    }};
+                }};
+            }});
+        }};
+        pandemic = new CopisUnitType("pandemic"){{
+            flying = true;
+            speed = 1.4f;
+            rotateSpeed = 3f;
+            drag = 0.05f;
+            accel = 0.06f;
+            hitSize = 35f;
+            health = 10000;
+            armor = 20;
+            engineSize = 6f;
+            engineOffset = 1f;
+            lowAltitude = true;
+            trailLength = 14;
+            constructor = UnitEntity::create;
+            immunities.addAll(TerraStatusEffects.acidCorroded, TerraStatusEffects.virusA);
+
+            weapons.add(
+                new ConstructWeapon("terra-pandemic-missile"){{
+                    x = 50f / 4f;
+                    y = 43f / 4f;
+                    shootY = 0f;
+                    shootSound = Sounds.shootMissileSmall;
+                    reload = 35f;
+                    rotate = true;
+                    rotationLimit = 10f;
+                    rotateSpeed = 1f;
+                    shootCone = 90f;
+                    mirror = true;
+                    predictTarget = false;
+                    layerOffset = -0.002f;
+                    bullet = new BulletType(){{
+                        shootEffect = smokeEffect = Fx.none;
+                        //shake = 1f;
+                        speed = 0.001f;
+                        keepVelocity = false;
+                        targetMissiles = false;
+                        spawnUnit = pandemicMissile;
+                    }};
+                }},
+                new Weapon("terra-lime-compact-launcher"){{
+                    shootSound = Sounds.shootMissileLarge;
+                    x = 39f / 4f;
+                    y = 32f / 4f;
+                    shootY = 8.5f / 4f;
+                    reload = 80f;
+                    inaccuracy = 10f;
+                    velocityRnd = 0.2f;
+                    rotate = true;
+                    rotateSpeed = 2.5f;
+                    shoot = new ShootAlternate(){{
+                        shots = 5;
+                        shotDelay = 5f;
+                        spread = 27f / 4f;
+                        barrels = 3;
+                    }};
+                    bullet = new MissileBulletType(3.8f, 95, "missile-large"){{
+                        width = 14f;
+                        height = 13f;
+                        shrinkY = 0f;
+                        drag = -0.004f;
+                        homingRange = 90f;
+                        scaleKeepVelocity = true;
+                        splashDamageRadius = 5f * 8f;
+                        splashDamage = damage * 0.5f;
+                        lifetime = 80f;
+                        trailColor = backColor = TerraPal.limeBack;
+                        frontColor = TerraPal.limeFront;
+                        hitEffect = despawnEffect = TerraFx.acidExplosion;
+                        weaveScale = 4f;
+                        weaveMag = 1f;
+                        puddles = 7;
+                        puddleRange = 6f * 8f;
+                        puddleAmount = 24f;
+                        puddleLiquid = TerraLiquids.acid;
+                        status = TerraStatusEffects.acidCorroded;
+                        statusDuration = 90f;
+                        armorMultiplier = 0.75f;
+                    }};
+                }},
+                new Weapon("terra-lime-small-injector"){{
+                    shootSound = TerraSounds.shootEnergyBolt;
+                    shootSoundVolume = 0.5f;
+                    x = 54f / 4f;
+                    y = -20f / 4f;
+                    shootY = 2f / 4f;
+                    reload = 90f;
+                    rotate = true;
+                    rotateSpeed = 8f;
+                    bullet = new BasicBulletType(13f, 30){{
+                        sprite = "missile";
+                        width = 6f;
+                        height = 11f;
+                        shrinkY = 0f;
+                        lifetime = 20f;
+                        trailWidth = 0.5f;
+                        trailLength = 3;
+                        trailColor = backColor = TerraPal.limeFront;
+                        frontColor = Color.white;
+                        hitEffect = despawnEffect = Fx.hitBulletColor;
+                        status = TerraStatusEffects.virusB;
+                        statusDuration = 450f;
+                        blockArmorMultiplier = 2f;
+                        fragBullets = 1;
+                        fragOnAbsorb = fragOnDespawn = false;
+                        fragVelocityMin = fragOffsetMax = 1f;
+                        fragRandomSpread = 0f;
+                        fragBullet = new BasicBulletType(0f, 0){{
+                            sprite = "missile";
+                            width = 6f;
+                            height = 11f;
+                            shrinkY = 0f;
+                            lifetime = 40f;
+                            trailColor = backColor = TerraPal.limeFront;
+                            frontColor = Color.white;
+                            hitEffect = despawnEffect = Fx.hitBulletColor;
+                            sticky = true;
+                        }};
                     }};
                 }}
             );
