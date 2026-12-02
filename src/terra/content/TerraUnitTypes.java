@@ -4588,11 +4588,13 @@ public class TerraUnitTypes {
                     hitColor = TerraPal.limeFront;
                     shootEffect = new WrapEffect(Fx.shootQuellPulse, hitColor);
                     collidesAir = true;
-                    buildingDamageMultiplier = 2.5f;
+                    buildingDamageMultiplier = 3f;
                     puddles = 3;
-                    puddleRange = 2f * 8f;
-                    puddleAmount = 30f;
+                    puddleRange = 3f * 8f;
+                    puddleAmount = 50f;
                     puddleLiquid = TerraLiquids.acid;
+                    status = TerraStatusEffects.virusA;
+                    statusDuration = 150f;
                 }};
             }});
         }};
