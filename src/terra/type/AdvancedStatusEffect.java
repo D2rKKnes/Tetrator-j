@@ -35,6 +35,7 @@ public class AdvancedStatusEffect extends StatusEffect{
     public static final Stat disarmStat = new Stat("terra-disarm", StatCat.general);
     public static final Stat permanentStat = new Stat("terra-permanent", StatCat.general);
     public static final Stat instantDeath = new Stat("instantdeath", StatCat.general);
+    public static final Stat bossStat = new Stat("terra-boss", StatCat.general);
     //Damage in percent from unit max health per second
     public float percentDamage;
     //Damage dealt when status removed
@@ -71,6 +72,8 @@ public class AdvancedStatusEffect extends StatusEffect{
     
     //When true, any unit will die instantly
     public boolean instakill = false;
+    //When true, unit will be considered as a boss and will have boss healthbar
+    public boolean boss = false;
     
     protected ObjectFloatMap<Unit> shieldTimer = new ObjectFloatMap<>();
     protected ObjectFloatMap<Unit> inflictTimer = new ObjectFloatMap<>();
@@ -104,10 +107,12 @@ public class AdvancedStatusEffect extends StatusEffect{
         if(disarm) stats.add(disarmStat, disarm);
         if(permanent) stats.add(permanentStat, permanent);
         if(instakill) stats.add(instantDeath, instakill);
+        if(boss) stats.add(bossStat, boss);
     }
 
     @Override
     public void update(Unit unit, StatusEntry entry){
+        if(instakill) unit.kill();
         float oldChance = effectChance;
         if(effectChanceMoveIncrease != 0f && unit.vel.len() > 0.1f){
             effectChance += effectChanceMoveIncrease;
@@ -181,8 +186,12 @@ public class AdvancedStatusEffect extends StatusEffect{
             }
             inflictTimer.put(unit, t);
         }
-        
-        if(instakill) unit.kill();
+
+        if(boss && unit.team != null){
+            if(!unit.team.data().bosses.contains(unit)){
+                unit.team.data().bosses.add(unit);
+            }
+        }
     }
 
     @Override
