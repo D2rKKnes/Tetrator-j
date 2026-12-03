@@ -48,6 +48,12 @@ public class AdvancedStatusEffect extends StatusEffect{
     public float effectChanceMoveIncrease;
     //How much can shield regenerate
     public float shieldHealCap = 500f;
+    //How long shield will not regenerate after shield breaks, in ticks
+    public float shieldHealCooldown = 20f;
+    //How much shield regenerate after shield breaks. If -1 calculates automaticly
+    public float shieldAfterbreakHeal = -1f;
+    //How much shield regeneration will be reduced after shield breaks. Values greater than 1 will increase regeneration. Only works if shieldAfterbreakHeal < 0
+    public float shieldAfterbreakPenalty = 0.75f;
     //Effect when status removed
     public Effect removeEffect = Fx.none;
     
@@ -133,14 +139,18 @@ public class AdvancedStatusEffect extends StatusEffect{
                 unit.shield = Math.min(shieldHealCap, unit.shield + (-shieldDamage));
             }else{
                 if(!shieldTimer.containsKey(unit)){
-                    shieldTimer.put(unit, 20f);
+                    shieldTimer.put(unit, shieldHealCooldown);
                 }
 
                 float t = shieldTimer.get(unit, 0f);
                 if(t > 0f){
                     t -= Time.delta;
                     if(t <= 0f){
-                        unit.shield = Math.min(shieldHealCap, unit.shield + (-shieldDamage));
+                        if(shieldAfterbreakHeal < 0f){
+                            unit.shield = Math.min(shieldHealCap, unit.shield + (((-shieldDamage) * shieldHealCooldown) * Math.max(0, shieldAfterbreakPenalty)));
+                        }else{
+                            unit.shield = Math.min(shieldHealCap, unit.shield + shieldAfterbreakHeal);
+                        }
                         shieldTimer.remove(unit, 0f);
                     }else{
                         shieldTimer.put(unit, t);
