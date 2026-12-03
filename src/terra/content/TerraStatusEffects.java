@@ -42,7 +42,7 @@ public class TerraStatusEffects{
     energyOverload, zapped, singularEvaporation, impactStun, radited, extinction, crystalization, graviforce, graviforce2,
     warped, warpPower, warpHell, shockwaveImpact, hyperdrive, delta32, deltaImmunized, purification, anviled, quantumBeam,
     regeneration, superRegeneration, shieldRegen, shieldDamage, speedup, instantDeath, leadCorroded, ending, sunBurn,
-    acidCorroded, virusA, virusB, virusC, suppressed, 
+    acidCorroded, virusA, virusB, virusC, suppressed, superboss, 
     
     common, uncommon, rare, epic, legendary, mythical;
     
@@ -477,6 +477,15 @@ public class TerraStatusEffects{
                 lifetime = 90f;
             }};
             init(() -> opposite(shieldRegen, StatusEffects.shielded));
+        }};
+
+        superboss = new AdvancedStatusEffect("superboss"){{
+            color = Team.crux.color;
+            damageMultiplier = 1.8f;
+            healthMultiplier = 3f;
+            buildSpeedMultiplier = 2f;
+            permanent = true;
+            boss = true;
         }};
 
         delta32 = new AdvancedStatusEffect("delta32"){{
