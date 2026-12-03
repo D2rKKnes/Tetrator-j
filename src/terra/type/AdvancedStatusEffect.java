@@ -187,9 +187,9 @@ public class AdvancedStatusEffect extends StatusEffect{
             inflictTimer.put(unit, t);
         }
 
-        if(boss && unit.team != null){
-            if(!unit.team.data().bosses.contains(unit)){
-                unit.team.data().bosses.add(unit);
+        if(boss && unit.team == Vars.state.rules.waveTeam){
+            if(!Vars.state.teams.bosses.contains(unit)){
+                Vars.state.teams.bosses.add(unit);
             }
         }
     }
