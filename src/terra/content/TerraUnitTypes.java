@@ -6124,12 +6124,15 @@ public class TerraUnitTypes {
     }
 
     private static Set<StatusEffect> ignoredEffects = new HashSet<>(Arrays.asList(
+        //some effects have small negative params even if they give a very strong buff
         StatusEffects.none, StatusEffects.overdrive,
-        TerraStatusEffects.warped, TerraStatusEffects.speedup, TerraStatusEffects.shieldRegen, TerraStatusEffects.superRegeneration, TerraStatusEffects.hyperdrive
+        TerraStatusEffects.warped, TerraStatusEffects.speedup, TerraStatusEffects.shieldRegen, 
+        TerraStatusEffects.superRegeneration, TerraStatusEffects.hyperdrive, 
+        TerraStatusEffects.instantDeath //yes it is necessary
     ));
 
     private static Set<StatusEffect> forcedEffects = new HashSet<>(Arrays.asList(
-        TerraStatusEffects.shieldDamage //instantDeath not included
+        //nothing for now LOL
     ));
 
     private static boolean shouldAddToImmunities(StatusEffect effect) {
@@ -6137,12 +6140,28 @@ public class TerraUnitTypes {
         if (ignoredEffects.contains(effect)) return false;
         if (forcedEffects.contains(effect)) return true;
 
-        return effect.damage > 0
+        boolean isVanillaHarmful = effect.damage > 0
+            || (effect.intervalDamage > 0 && effect.intervalDamageTime > 0)
             || effect.healthMultiplier < 1f
             || effect.speedMultiplier < 1f
             || effect.damageMultiplier < 1f
             || effect.disarm
             || effect.reloadMultiplier < 1f
             || effect.dragMultiplier < 1f;
+        if (isVanillaHarmful) return true;
+        
+        if (effect instanceof AdvancedStatusEffect) {
+            AdvancedStatusEffect adv = (AdvancedStatusEffect) effect;
+    
+            boolean isAdvancedHarmful = adv.percentDamage > 0
+                || adv.removeDamage > 0
+                || adv.shieldDamage > 0
+                || adv.movementDamage > 0;
+                || adv.instakill; //maybe useless
+    
+            if (isAdvancedHarmful) return true;
+        }
+    
+        return false;
     }
 }
