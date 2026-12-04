@@ -6156,7 +6156,7 @@ public class TerraUnitTypes {
             boolean isAdvancedHarmful = adv.percentDamage > 0
                 || adv.removeDamage > 0
                 || adv.shieldDamage > 0
-                || adv.movementDamage > 0;
+                || adv.movementDamage > 0
                 || adv.instakill; //maybe useless
     
             if (isAdvancedHarmful) return true;
