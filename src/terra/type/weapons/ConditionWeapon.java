@@ -51,7 +51,7 @@ public class ConditionWeapon extends Weapon {
     }
 
     @Override
-    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float aimX, float aimY, float mountX, float mountY, float rotation, int side) {
+    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation) {
         if (!shootTrigger.get(unit, mount)) {
             return;
         }
@@ -64,7 +64,7 @@ public class ConditionWeapon extends Weapon {
             }
         }
 
-        super.shoot(unit, mount, shootX, shootY, aimX, aimY, mountX, mountY, rotation, side);
+        super.shoot(unit, mount, shootX, shootY, rotation);
         this.bullet = baseBullet;
     }
 }
