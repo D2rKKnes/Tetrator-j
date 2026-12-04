@@ -132,11 +132,11 @@ public class AdvancedStatusEffect extends StatusEffect{
         }
         
         if(shieldDamage > 0 && unit.shield > 0){
-            unit.shield = Math.max(0, unit.shield - shieldDamage);
+            unit.shield = Math.max(0, unit.shield - shieldDamage * Time.delta);
         }else if(shieldDamage < 0 && unit.shield < shieldHealCap){
             if(unit.shield > 0){
                 shieldTimer.remove(unit, 0f);
-                unit.shield = Math.min(shieldHealCap, unit.shield + (-shieldDamage));
+                unit.shield = Math.min(shieldHealCap, unit.shield + (-shieldDamage) * Time.delta);
             }else{
                 if(!shieldTimer.containsKey(unit)){
                     shieldTimer.put(unit, shieldHealCooldown);
@@ -210,7 +210,7 @@ public class AdvancedStatusEffect extends StatusEffect{
         inflictTimer.remove(unit, 0f);
         shieldTimer.remove(unit, 0f);
         if(removeDamage > 0){
-            unit.damageContinuousPierce(removeDamage);
+            unit.damagePierce(removeDamage);
         }else if(removeDamage < 0){ //heal unit
             unit.heal(-1f * removeDamage);
         }
