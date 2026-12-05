@@ -6142,11 +6142,14 @@ public class TerraUnitTypes {
 
         boolean isVanillaHarmful = effect.damage > 0
             || (effect.intervalDamage > 0 && effect.intervalDamageTime > 0)
+            || (effect.transitionDamage > 0 && effect.affinities != null && !effect.affinities.isEmpty())
+            || (effect.reactive && effect.affinities != null && !effect.affinities.isEmpty())
+            || effect.disarm
             || effect.healthMultiplier < 1f
             || effect.speedMultiplier < 1f
             || effect.damageMultiplier < 1f
-            || effect.disarm
             || effect.reloadMultiplier < 1f
+            || effect.buildSpeedMultiplier < 1f
             || effect.dragMultiplier < 1f;
         if (isVanillaHarmful) return true;
         
@@ -6157,7 +6160,7 @@ public class TerraUnitTypes {
                 || adv.removeDamage > 0
                 || adv.shieldDamage > 0
                 || adv.movementDamage > 0
-                || adv.instakill; //maybe useless
+                || adv.instakill; //maybe useless because only instantDeath using this param
     
             if (isAdvancedHarmful) return true;
         }
