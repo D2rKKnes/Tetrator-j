@@ -703,5 +703,18 @@ public class TerraVanillaUnitsOverride {
         UnitTypes.cyerce.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.zapped);
         UnitTypes.aegires.immunities.addAll(StatusEffects.shocked, StatusEffects.electrified, TerraStatusEffects.zapped);
         UnitTypes.navanax.immunities.addAll(StatusEffects.burning, StatusEffects.melting, StatusEffects.shocked, StatusEffects.electrified, TerraStatusEffects.zapped, TerraStatusEffects.energyOverload);
+
+        UnitTypes.conquer.immunities.addAll(TerraStatusEffects.sunBurn, TerraStatusEffects.shieldDamage);
+        UnitTypes.cleroi.immunities.addAll(TerraStatusEffects.zapped);
+        UnitTypes.anthicus.immunities.addAll(StatusEffects.shocked, StatusEffects.blasted);
+        UnitTypes.tecta.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.zapped);
+        UnitTypes.collaris.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.zapped);
+        UnitTypes.obviate.immunities.addAll(TerraStatusEffects.energyOverload);
+        UnitTypes.quell.immunities.addAll(TerraStatusEffects.energyOverload, TerraStatusEffects.suppressed);
+        Vars.content.unit("quell-missile").weapons.get(0).bullet.status = TerraStatusEffects.suppressed;
+        Vars.content.unit("quell-missile").weapons.get(0).bullet.statusDuration = 2 * 60f;
+        UnitTypes.disrupt.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.energyOverload, TerraStatusEffects.zapped, TerraStatusEffects.suppressed);
+        Vars.content.unit("disrupt-missile").weapons.get(0).bullet.status = TerraStatusEffects.suppressed;
+        Vars.content.unit("disrupt-missile").weapons.get(0).bullet.statusDuration = 5 * 60f;
     }
 }
