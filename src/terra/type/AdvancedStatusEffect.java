@@ -36,49 +36,58 @@ public class AdvancedStatusEffect extends StatusEffect{
     public static final Stat permanentStat = new Stat("terra-permanent", StatCat.general);
     public static final Stat instantDeath = new Stat("instantdeath", StatCat.general);
     public static final Stat bossStat = new Stat("terra-boss", StatCat.general);
-    //Damage in percent from unit max health per second
+    //Damage in percent from unit max health per second.
     public float percentDamage;
-    //Damage dealt when status removed
+    //Damage dealt when status removed.
     public float removeDamage;
-    //Shield damage per tick
+    //Shield damage per tick.
     public float shieldDamage;
-    //Damage dealt when moving
+    //Damage dealt when moving.
     public float movementDamage;
-    //Incresing or decreasing effectChance when moving
+    //Incresing or decreasing effectChance when moving.
     public float effectChanceMoveIncrease;
-    //How much can shield regenerate
+    //How much can shield regenerate.
     public float shieldHealCap = 500f;
-    //How long shield will not regenerate after shield breaks, in ticks
+    //How long shield will not regenerate after shield breaks, in ticks.
     public float shieldHealCooldown = 20f;
-    //How much shield regenerate after shield breaks. If -1 calculates automaticly
+    //How much shield regenerate after shield breaks. If -1 calculates automaticly.
     public float shieldAfterbreakHeal = -1f;
-    //How much shield regeneration will be reduced after shield breaks. Values greater than 1 will increase regeneration. Only works if shieldAfterbreakHeal < 0
+    //How much shield regeneration will be reduced after shield breaks. Values greater than 1 will increase regeneration. Only works if shieldAfterbreakHeal < 0.
     public float shieldAfterbreakPenalty = 0.75f;
-    //Effect when status removed
+    //Effect when status removed.
     public Effect removeEffect = Fx.none;
     
-    //Status effect that inflicts to nearby units
+    //When true, draws an icon above the affected unit.
+    public boolean statusIcon = false;
+    //Tint color of icon.
+    public Color statusIconColor = Color.white.cpy();
+    //I think description unnecessary here.
+    public float statusIconLayer = Layer.effect;
+    //Name of the texture region used as the status icon.
+    public String statusIconName = "terra-question-effect";
+    
+    //Status effect that inflicts to nearby units.
     public StatusEffect inflictStatus;
-    //Range of status inflict
+    //Range of status inflict.
     public float inflictRange = 80f;
-    //How long inflict status stays
+    //How long inflict status stays.
     public float inflictDuration = 600f;
-    //If inflict status inflicting units on the same team
+    //If inflict status inflicting units on the same team.
     public boolean inflictSameTeam = true;
-    //In how many ticks inflict will occur
+    //In how many ticks inflict will occur.
     public float inflictInterval = 60f;
-    //Effect when inflict happening
+    //Effect when inflict happening.
     public Effect inflictIntervalEffect = Fx.none;
-    //Effect on inflicted unit
+    //Effect on inflicted unit.
     public Effect inflictEffect = Fx.none;
-    //If true inflict effect will folow inflicted unit
+    //If true inflict effect will folow inflicted unit.
     public boolean parentizeInflictEffect = false;
-    //If true inflict effect will use inflict status color instead of parent color
+    //If true inflict effect will use inflict status color instead of parent color.
     public boolean inflictEffectStatusColor = true;
     
-    //When true, any unit will die instantly
+    //When true, any unit will die instantly.
     public boolean instakill = false;
-    //When true, unit will be considered as a boss and will have boss healthbar
+    //When true, unit will be considered as a boss and will have boss healthbar.
     public boolean boss = false;
     
     protected ObjectFloatMap<Unit> shieldTimer = new ObjectFloatMap<>();
@@ -117,8 +126,36 @@ public class AdvancedStatusEffect extends StatusEffect{
     }
 
     @Override
+    public void draw(Unit unit){
+        super.draw(unit);
+        if(!statusIcon || Vars.headless) return;
+
+        TextureRegion icon = Core.atlas.find(statusIconName);
+        if(!icon.found()) return;
+
+        int index = 0;
+        for(StatusEffect other : StatusEffect.all){
+            if(other == this) break;
+            if(other instanceof AdvancedStatusEffect ase
+                && ase.statusIcon
+                && unit.hasEffect(ase)
+                && Core.atlas.find(ase.statusIconName).found()){
+                index++;
+            }
+        }
+
+        float x = unit.x + unit.hitSize / 2f + index * icon.width * 1.35f;
+        float y = unit.y + unit.hitSize / 2f;
+
+        float prevZ = Draw.z();
+        Draw.z(Layer.effect);
+        Draw.color(statusIconColor);
+        Draw.rect(statusIconLayer, x, y);
+        Draw.z(prevZ);
+    }
+
+    @Override
     public void update(Unit unit, StatusEntry entry){
-        if(instakill) unit.kill();
         float oldChance = effectChance;
         if(effectChanceMoveIncrease != 0f && unit.vel.len() > 0.1f){
             effectChance += effectChanceMoveIncrease;
@@ -202,6 +239,8 @@ public class AdvancedStatusEffect extends StatusEffect{
                 Vars.state.teams.bosses.add(unit);
             }
         }
+        
+        if(instakill) unit.kill();
     }
 
     @Override
