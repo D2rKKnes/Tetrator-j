@@ -136,10 +136,11 @@ public class AdvancedStatusEffect extends StatusEffect{
         if(!icon.found()) return;
 
         int index = 0;
-        for(StatusEntry entry : unit.statuses){
-            if(entry.effect == this) break;
-            if(entry.effect instanceof AdvancedStatusEffect ase
+        for(StatusEffect effect : Vars.content.statusEffects()){
+            if(effect == this) break;
+            if(effect instanceof AdvancedStatusEffect ase
                 && ase.statusIcon
+                && unit.hasEffect(ase)
                 && Core.atlas.find(ase.statusIconName).found()){
                 index++;
             }
