@@ -65,6 +65,8 @@ public class AdvancedStatusEffect extends StatusEffect{
     public Color statusIconColor = Color.white.cpy();
     //I think description unnecessary here.
     public float statusIconLayer = Layer.effect;
+    //Second layer used when flying unit have lowAltitude = false.
+    public float statusIconLayerHight = Layer.flyingUnit + 5f;
     //Name of the texture region used as the status icon.
     public String statusIconName = "terra-question-effect";
     
@@ -131,10 +133,8 @@ public class AdvancedStatusEffect extends StatusEffect{
     public void draw(Unit unit){
         super.draw(unit);
         if(!statusIcon || Vars.headless) return;
-
         TextureRegion icon = Core.atlas.find(statusIconName);
         if(!icon.found()) return;
-
         int index = 0;
         for(StatusEffect effect : Vars.content.statusEffects()){
             if(effect == this) break;
@@ -146,11 +146,11 @@ public class AdvancedStatusEffect extends StatusEffect{
             }
         }
 
-        float x = unit.x + unit.hitSize / 2f + index * icon.width * 1.35f;
+        float x = unit.x + unit.hitSize / 2f + index * (icon.width / tilesize) * 1.35f;
         float y = unit.y + unit.hitSize / 2f;
-
+        float layer = (unit.isFlying() && !unit.type.lowAltitude) ? statusIconLayerHight : statusIconLayer;
         float prevZ = Draw.z();
-        Draw.z(statusIconLayer);
+        Draw.z(layer);
         Draw.color(statusIconColor);
         Draw.rect(icon, x, y);
         Draw.color();
