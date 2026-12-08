@@ -1,6 +1,8 @@
 package terra.type;
 
+import arc.*;
 import arc.graphics.*;
+import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.struct.*;
 import arc.util.*;
@@ -134,11 +136,10 @@ public class AdvancedStatusEffect extends StatusEffect{
         if(!icon.found()) return;
 
         int index = 0;
-        for(StatusEffect other : StatusEffect.all){
-            if(other == this) break;
-            if(other instanceof AdvancedStatusEffect ase
+        for(StatusEntry entry : unit.statuses){
+            if(entry.effect == this) break;
+            if(entry.effect instanceof AdvancedStatusEffect ase
                 && ase.statusIcon
-                && unit.hasEffect(ase)
                 && Core.atlas.find(ase.statusIconName).found()){
                 index++;
             }
@@ -148,9 +149,10 @@ public class AdvancedStatusEffect extends StatusEffect{
         float y = unit.y + unit.hitSize / 2f;
 
         float prevZ = Draw.z();
-        Draw.z(Layer.effect);
+        Draw.z(statusIconLayer);
         Draw.color(statusIconColor);
-        Draw.rect(statusIconLayer, x, y);
+        Draw.rect(icon, x, y);
+        Draw.color();
         Draw.z(prevZ);
     }
 
