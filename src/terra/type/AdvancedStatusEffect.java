@@ -146,7 +146,7 @@ public class AdvancedStatusEffect extends StatusEffect{
             }
         }
 
-        float x = unit.x + unit.hitSize / 2f + index * (icon.width / tilesize) * 1.35f;
+        float x = unit.x + unit.hitSize / 2f + index * (icon.width / tilesize) * 1.6f;
         float y = unit.y + unit.hitSize / 2f;
         float layer = (unit.isFlying() && !unit.type.lowAltitude) ? statusIconLayerHight : statusIconLayer;
         float prevZ = Draw.z();
