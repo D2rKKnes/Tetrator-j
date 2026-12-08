@@ -42,7 +42,7 @@ public class TerraStatusEffects{
     energyOverload, zapped, singularEvaporation, impactStun, radited, extinction, crystalization, graviforce, graviforce2,
     warped, warpPower, warpHell, shockwaveImpact, hyperdrive, delta32, deltaImmunized, purification, anviled, quantumBeam,
     regeneration, superRegeneration, shieldRegen, shieldDamage, speedup, instantDeath, leadCorroded, ending, sunBurn,
-    acidCorroded, virusA, virusB, virusC, suppressed, superboss, 
+    acidCorroded, virusA, virusB, virusC, suppressed, confusion, superboss, 
     
     common, uncommon, rare, epic, legendary, mythical;
     
@@ -336,6 +336,31 @@ public class TerraStatusEffects{
             buildSpeedMultiplier = 0f;
             dragMultiplier = 0.2f;
             disarm = true;
+        }};
+
+        confusion = new AdvancedStatusEffect("confusion"){{
+            color = statusIconColor = Color.valueOf("a2a2a2");
+            statusIcon = true;
+            speedMultiplier = -1f;
+            buildSpeedMultiplier = 0.5f;
+        }};
+        suppressed = new AdvancedStatusEffect("suppressed"){{
+            color = statusIconColor = Color.valueOf("bf92f9");
+            statusIcon = true;
+            statusIconName = "terra-supressed-effect";
+            speedMultiplier = 0.6f;
+            dragMultiplier = 0.8f;
+            buildSpeedMultiplier = 0.25f;
+            effectChance = 0.2f;
+            effect = new WaveEffect(){{
+                strokeFrom = 2.4f;
+                strokeTo = 0f;
+                sizeFrom = 11f;
+                sizeTo = 0f;
+                colorFrom = color.cpy().a(0f);
+                colorTo = color;
+                lifetime = 60f;
+            }};
         }};
 
         graviforce = new AdvancedStatusEffect("graviforce"){{
