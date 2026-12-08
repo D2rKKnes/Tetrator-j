@@ -351,7 +351,7 @@ public class TerraStatusEffects{
             speedMultiplier = 0.6f;
             dragMultiplier = 0.8f;
             buildSpeedMultiplier = 0.25f;
-            effectChance = 0.2f;
+            effectChance = 0.07f;
             effect = new WaveEffect(){{
                 strokeFrom = 2.4f;
                 strokeTo = 0f;
