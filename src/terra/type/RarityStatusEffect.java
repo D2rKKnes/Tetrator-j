@@ -33,6 +33,7 @@ public class RarityStatusEffect extends AdvancedStatusEffect {
 
     @Override
     public void draw(Unit unit, float time) {
+        super.draw(unit, time);
         if (!Core.settings.getBool("qualityring", true) || !drawAura) return;
 
         Draw.z(drawLayer);
