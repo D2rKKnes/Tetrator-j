@@ -704,16 +704,26 @@ public class TerraVanillaUnitsOverride {
         UnitTypes.aegires.immunities.addAll(StatusEffects.shocked, StatusEffects.electrified, TerraStatusEffects.zapped);
         UnitTypes.navanax.immunities.addAll(StatusEffects.burning, StatusEffects.melting, StatusEffects.shocked, StatusEffects.electrified, TerraStatusEffects.zapped, TerraStatusEffects.energyOverload);
 
-        UnitTypes.conquer.immunities.addAll(TerraStatusEffects.sunBurn, TerraStatusEffects.shieldDamage);
-        UnitTypes.cleroi.immunities.addAll(TerraStatusEffects.zapped);
-        UnitTypes.anthicus.immunities.addAll(StatusEffects.shocked, StatusEffects.blasted);
-        UnitTypes.tecta.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.zapped);
-        UnitTypes.collaris.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.zapped);
+        UnitTypes.stell.immunities.addAll(StatusEffects.muddy);
+        UnitTypes.locus.immunities.addAll(StatusEffects.muddy, StatusEffects.burning);
+        UnitTypes.precept.immunities.addAll(StatusEffects.muddy);
+        UnitTypes.vanquish.immunities.addAll(StatusEffects.muddy, TerraStatusEffects.shieldDamage);
+        UnitTypes.conquer.immunities.addAll(StatusEffects.muddy, TerraStatusEffects.sunBurn, TerraStatusEffects.shieldDamage);
+        UnitTypes.merui.immunities.addAll(TerraStatusEffects.leadCorroded);
+        UnitTypes.cleroi.immunities.addAll(TerraStatusEffects.leadCorroded, TerraStatusEffects.zapped);
+        UnitTypes.anthicus.immunities.addAll(TerraStatusEffects.leadCorroded, StatusEffects.shocked, StatusEffects.blasted);
+        Vars.content.unit("anthicus-missile").immunities.addAll(StatusEffects.slow, StatusEffects.blasted, StatusEffects.shocked, TerraStatusEffects.leadCorroded, TerraStatusEffects.zapped);
+        UnitTypes.tecta.immunities.addAll(TerraStatusEffects.leadCorroded, StatusEffects.corroded, StatusEffects.shocked, TerraStatusEffects.zapped);
+        UnitTypes.collaris.immunities.addAll(TerraStatusEffects.leadCorroded, TerraStatusEffects.acidCorroded, StatusEffects.corroded, StatusEffects.shocked, TerraStatusEffects.zapped);
+        UnitTypes.elude.immunities.addAll(StatusEffects.slow, TerraStatusEffects.energyOverload);
+        UnitTypes.avert.immunities.addAll(TerraStatusEffects.energyOverload);
         UnitTypes.obviate.immunities.addAll(TerraStatusEffects.energyOverload);
         UnitTypes.quell.immunities.addAll(TerraStatusEffects.energyOverload, TerraStatusEffects.suppressed);
+        Vars.content.unit("quell-missile").immunities.addAll(StatusEffects.slow, StatusEffects.shocked, TerraStatusEffects.zapped, TerraStatusEffects.energyOverload, TerraStatusEffects.suppressed);
         Vars.content.unit("quell-missile").weapons.get(0).bullet.status = TerraStatusEffects.suppressed;
         Vars.content.unit("quell-missile").weapons.get(0).bullet.statusDuration = 2 * 60f;
         UnitTypes.disrupt.immunities.addAll(StatusEffects.shocked, TerraStatusEffects.energyOverload, TerraStatusEffects.zapped, TerraStatusEffects.suppressed);
+        Vars.content.unit("disrupt-missile").immunities.addAll(StatusEffects.slow, StatusEffects.shocked, StatusEffects.electrified, StatusEffects.burning, StatusEffects.melting, TerraStatusEffects.zapped, TerraStatusEffects.energyOverload, TerraStatusEffects.suppressed);
         Vars.content.unit("disrupt-missile").weapons.get(0).bullet.status = TerraStatusEffects.suppressed;
         Vars.content.unit("disrupt-missile").weapons.get(0).bullet.statusDuration = 5 * 60f;
     }
