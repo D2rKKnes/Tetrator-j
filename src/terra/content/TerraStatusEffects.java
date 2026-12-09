@@ -592,64 +592,72 @@ public class TerraStatusEffects{
         }};
 
         common = new RarityStatusEffect("quality-common"){{
-            color = tintColor = Color.valueOf("abb1bf");
+            color = tintColor = statusIconColor = Color.valueOf("abb1bf");
             permanent = true;
-            drawAura = false;
             init(() -> opposite(uncommon, rare, epic, legendary, mythical));
         }};
         uncommon = new RarityStatusEffect("quality-uncommon"){{
-            color = tintColor = Color.valueOf("3eec57");
+            color = tintColor = statusIconColor = Color.valueOf("3eec57");
             damageMultiplier = 1.2f;
             healthMultiplier = 1.15f;
             reloadMultiplier = 1.1f;
             permanent = true;
-            sides = 3;
+            statusIcon = true;
+            statusIconName = "terra-uncommon-effect";
             init(() -> opposite(common, rare, epic, legendary, mythical));
         }};
         rare = new RarityStatusEffect("quality-rare"){{
-            color = tintColor = Color.valueOf("2495ff");
+            color = tintColor = statusIconColor = Color.valueOf("2495ff");
             damageMultiplier = 1.5f;
             healthMultiplier = 1.3f;
             reloadMultiplier = 1.25f;
             speedMultiplier = 1.2f;
             permanent = true;
-            sides = 4;
+            statusIcon = true;
+            statusIconName = "terra-rare-effect";
             init(() -> opposite(common, uncommon, epic, legendary, mythical));
         }};
         epic = new RarityStatusEffect("quality-epic"){{
-            color = tintColor = Color.valueOf("c400ff");
+            color = tintColor = statusIconColor = Color.valueOf("c400ff");
             damageMultiplier = 1.8f;
             healthMultiplier = 1.6f;
             reloadMultiplier = 1.5f;
             speedMultiplier = 1.4f;
             buildSpeedMultiplier = 1.25f;
             permanent = true;
-            sides = 5;
+            statusIcon = true;
+            statusIconName = "terra-epic-effect";
             init(() -> opposite(common, uncommon, rare, legendary, mythical));
         }};
         legendary = new RarityStatusEffect("quality-legendary"){{
-            color = tintColor = Color.valueOf("ff9500");
+            color = tintColor = statusIconColor = Color.valueOf("ff9500");
             damageMultiplier = 2.6f;
             healthMultiplier = 2.2f;
             reloadMultiplier = 2f;
-            //dragMultiplier = 2f;
+            dragMultiplier = 2f;
             speedMultiplier = 1.75f;
             buildSpeedMultiplier = 1.5f;
             permanent = true;
+            drawAura = true;
             sides = 6;
+            statusIcon = true;
+            statusIconName = "terra-legendary-effect";
             init(() -> opposite(common, uncommon, rare, epic, mythical));
         }};
         mythical = new RarityStatusEffect("quality-mythical"){{
-            color = tintColor = Color.valueOf("00ffdd");
+            color = tintColor = statusIconColor = Color.valueOf("00ffdd");
             damageMultiplier = 5f;
             healthMultiplier = 4f;
             reloadMultiplier = 3.5f;
-            //dragMultiplier = 3f;
+            dragMultiplier = 3f;
             speedMultiplier = 2f;
             buildSpeedMultiplier = 2f;
-            shieldDamage = -0.5f;
-            shieldHealCap = 500f;
+            boss = true;
             permanent = true;
+            drawAura = true;
+            sides = 8;
+            statusIcon = true;
+            statusIconName = "terra-mythical-effect";
             init(() -> opposite(common, uncommon, rare, epic, legendary));
         }};
     }
