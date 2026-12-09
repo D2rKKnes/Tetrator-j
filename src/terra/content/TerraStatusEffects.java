@@ -349,9 +349,9 @@ public class TerraStatusEffects{
             statusIcon = true;
             statusIconName = "terra-supressed-effect";
             speedMultiplier = 0.6f;
-            dragMultiplier = 0.8f;
+            reloadMultiplier = 0.8f;
             buildSpeedMultiplier = 0.25f;
-            effectChance = 0.07f;
+            effectChance = 0.035f;
             effect = new WaveEffect(){{
                 strokeFrom = 2.4f;
                 strokeTo = 0f;
