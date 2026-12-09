@@ -42,7 +42,7 @@ public class UnitsRarity {
         }
 
         if (chosen != null) {
-            unit.apply(chosen, 10);
+            unit.apply(chosen, Float.POSITIVE_INFINITY);
         }
     }
     
