@@ -18,14 +18,17 @@ public class RarityStatusEffect extends AdvancedStatusEffect {
     public Float alpha = 0.8f;
     public int sides = 18;
     public Float drawLayer = 80f;
-    public boolean drawAura = true;
+    public boolean drawAura = false;
 
     public RarityStatusEffect(String name) {
         super(name);
-        if (!Core.settings.getBool("unitsquality", true)){hideDatabase = true;}
-        else hideDatabase = false;
         alwaysUnlocked = true;
         outline = false;
+    }
+
+    @Override
+    public boolean isHidden(){
+        return !Core.settings.getBool("unitsquality", true) || !show;
     }
 
     @Override
@@ -53,7 +56,7 @@ public class RarityStatusEffect extends AdvancedStatusEffect {
         );
 
         Lines.stroke(1f);
-        Draw.color(aColor);
+        Draw.color(tintColor);
         Lines.poly(unit.x, unit.y, sides, rad + 0.5f);
         Draw.reset();
     }
