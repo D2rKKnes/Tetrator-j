@@ -652,7 +652,7 @@ public class TerraStatusEffects{
             dragMultiplier = 3f;
             speedMultiplier = 2f;
             buildSpeedMultiplier = 2f;
-            boss = true;
+            //boss = true; //don't scare players
             permanent = true;
             drawAura = true;
             sides = 8;
