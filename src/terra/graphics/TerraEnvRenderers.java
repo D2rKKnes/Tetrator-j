@@ -38,9 +38,11 @@ public class TerraEnvRenderers{
 
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
             if(dendriticNoise == null) return;
-            tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 9f, 1f));
-            Draw.z(Layer.light + 1);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.24f, 0.48f, 1f, -0.8f, 0.2f, 4, -1.3f, 0.7f, 0.8f, 0.9f);
+            tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 5f, 1f));
+            Draw.z(Layer.fogOfWar + 1);
+            Draw.blend(Blending.additive);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.33f, 0.48f, 1f, -0.8f, 0.2f, 3, -1.3f, 0.7f, 0.8f, 0.9f);
+            Draw.blend();
             Draw.reset();
         });
     }
