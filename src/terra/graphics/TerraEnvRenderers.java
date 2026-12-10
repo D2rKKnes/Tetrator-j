@@ -37,8 +37,8 @@ public class TerraEnvRenderers{
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
             if(dendriticNoise == null) return;
             tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 5f, 1f));
-            float moveX = -0.8;
-            float moveY = 0.2;
+            float moveX = -0.8f;
+            float moveY = 0.2f;
             Draw.z(Layer.fogOfWar + 1);
             //Draw.blend(Blending.additive);
             Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.4f, 0.3f, 1f, waveX, waveY, 3, -1.3f, 0.7f, 1.3f, 0.9f);
