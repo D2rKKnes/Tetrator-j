@@ -14,6 +14,7 @@ import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.mod.*;
 import mindustry.world.meta.*;
+import terra.TerraMod;
 import terra.world.meta.*;
 
 import static mindustry.Vars.*;
@@ -27,10 +28,12 @@ public class TerraEnvRenderers{
         Rand rand = new Rand();
         float windSpeed = 0.03f, windAngle = 45f;
         float windx = Mathf.cosDeg(windAngle) * windSpeed, windy = Mathf.sinDeg(windAngle) * windSpeed;
-        dendriticNoise = loadTex("dendritic", t -> {
-            t.setFilter(TextureFilter.linear); 
-            t.setWrap(TextureWrap.repeat);
-        });
+        dendriticNoise = Core.atlas.find("terra-dendritic").texture;
+
+        if (dendriticNoise != null) {
+            dendriticNoise.setFilter(TextureFilter.linear);
+            dendriticNoise.setWrap(TextureWrap.repeat);
+        }
 
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
             if(dendriticNoise == null) return;
