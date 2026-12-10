@@ -41,7 +41,7 @@ public class TerraEnvRenderers{
             float moveY = 0.2f;
             Draw.z(Layer.fogOfWar + 1);
             //Draw.blend(Blending.additive);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.4f, 0.3f, 1f, waveX, waveY, 3, -1.3f, 0.7f, 1.3f, 0.9f);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.4f, 0.3f, 1f, moveX, moveY, 3, -1.3f, 0.7f, 1.3f, 0.9f);
             //Draw.blend();
             Draw.reset();
         });
