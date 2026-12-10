@@ -8,6 +8,7 @@ import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.util.*;
 import arc.files.*;
+import arc.func.*;
 import mindustry.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
