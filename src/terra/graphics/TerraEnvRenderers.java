@@ -7,6 +7,7 @@ import arc.graphics.Texture.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.util.*;
+import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.world.meta.*;
 import terra.world.meta.*;
