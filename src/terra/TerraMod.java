@@ -30,6 +30,7 @@ import terra.graphics.shaders.*;
 public class TerraMod extends Mod{
     public static Links.LinkEntry[] links;
     public static AntiCheat antiCheat;
+    public static Mods.LoadedMod MOD;
     public TerraMod(){
         Events.on(ClientLoadEvent.class, e -> {
             try{
@@ -117,6 +118,8 @@ public class TerraMod extends Mod{
     @Override
     public void loadContent(){
         Utils.init();
+
+        MOD = mods.getMod(getClass());
         
         EntityRegister.load();
         InnerBlock.load();
