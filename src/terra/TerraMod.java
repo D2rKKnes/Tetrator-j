@@ -107,7 +107,7 @@ public class TerraMod extends Mod{
     public void init(){
         antiCheat.setup();
         TerraShaders.load();
-        TerraEnvRenderers.init()
+        TerraEnvRenderers.init();
         TerraIcons.init();
         TerraSettings.init();
         UnitsRarity.init();
