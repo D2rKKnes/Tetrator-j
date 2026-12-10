@@ -41,7 +41,7 @@ public class TerraEnvRenderers{
         });
     }
 
-    Texture loadTex(String name, Cons<Texture> modifier) {
+    private static Texture loadTex(String name, Cons<Texture> modifier) {
         Texture tex = new Texture(Vars.mods.getMod("terra").root.child("sprites/noise").child(name + (name.endsWith(".png") ? "" : ".png")));
         modifier.get(tex);
 
