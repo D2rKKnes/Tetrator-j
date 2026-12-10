@@ -54,7 +54,8 @@ public class TerraEnvRenderers{
                 
                 if (entry != null) {
                     try (InputStream is = zip.getInputStream(entry)) {
-                        Pixmap pixmap = new Pixmap(is);
+                        byte[] bytes = is.readAllBytes(); 
+                        Pixmap pixmap = new Pixmap(bytes);
                         Texture tex = new Texture(pixmap);
                         pixmap.dispose();
                         
@@ -62,7 +63,7 @@ public class TerraEnvRenderers{
                         return tex;
                     }
                 } else {
-                    Log.err("Error, textures/" + name + ".png not found.");
+                    Log.err("Error loading texture, " + name + " not found.");
                 }
             }
         } catch (Exception e) {
