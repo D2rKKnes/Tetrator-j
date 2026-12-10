@@ -3,12 +3,18 @@ package terra;
 import arc.*;
 import arc.struct.*;
 import arc.util.*;
+import arc.util.serialization.Jval;
 import arc.Events;
+import arc.graphics.*;
+import arc.math.*;
 import mindustry.*;
 import mindustry.type.*;
 import mindustry.ctype.*;
+import mindustry.gen.*;
 import mindustry.game.EventType.*;
 import mindustry.mod.*;
+import mindustry.mod.Mods;
+import mindustry.net.*;
 import mindustry.ui.dialogs.*;
 import mindustry.ui.Links;
 import mindustry.ui.dialogs.*;
@@ -26,6 +32,8 @@ import terra.special.*;
 import terra.graphics.*;
 import terra.graphics.menu.*;
 import terra.graphics.shaders.*;
+
+import static mindustry.Vars.*;
 
 public class TerraMod extends Mod{
     public static Links.LinkEntry[] links;
