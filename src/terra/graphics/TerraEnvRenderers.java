@@ -54,7 +54,13 @@ public class TerraEnvRenderers{
                 
                 if (entry != null) {
                     try (InputStream is = zip.getInputStream(entry)) {
-                        byte[] bytes = is.readAllBytes(); 
+                        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+                        int nRead;
+                        byte[] data = new byte[16384];
+                        while ((nRead = is.read(data, 0, data.length)) != -1) {
+                            buffer.write(data, 0, nRead);
+                        }
+                        byte[] bytes = buffer.toByteArray();
                         Pixmap pixmap = new Pixmap(bytes);
                         Texture tex = new Texture(pixmap);
                         pixmap.dispose();
