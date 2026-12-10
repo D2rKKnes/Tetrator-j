@@ -33,15 +33,14 @@ public class TerraEnvRenderers{
             t.setFilter(TextureFilter.linear); 
             t.setWrap(TextureWrap.repeat);
         });
-
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
             if(dendriticNoise == null) return;
             tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 5f, 1f));
-            float moveX = -0.8f;
-            float moveY = 0.2f;
+            float moveX = -0.75f;
+            float moveY = 0.16f;
             Draw.z(Layer.fogOfWar + 1);
             //Draw.blend(Blending.additive);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1100f, 0.36f, 0.3f, 1f, moveX, moveY, 4, -1.3f, 0.7f, 1.3f, 0.9f);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 950f, 0.4f, 0.3f, 1f, moveX, moveY, 4, -1.3f, 0.75f, 0.8f, 0.9f);
             //Draw.blend();
             Draw.reset();
         });
