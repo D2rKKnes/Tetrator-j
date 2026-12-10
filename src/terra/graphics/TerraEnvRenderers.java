@@ -16,6 +16,9 @@ import mindustry.mod.*;
 import mindustry.world.meta.*;
 import terra.TerraMod;
 import terra.world.meta.*;
+import java.io.InputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
 import static mindustry.Vars.*;
 
@@ -28,26 +31,43 @@ public class TerraEnvRenderers{
         Rand rand = new Rand();
         float windSpeed = 0.03f, windAngle = 45f;
         float windx = Mathf.cosDeg(windAngle) * windSpeed, windy = Mathf.sinDeg(windAngle) * windSpeed;
-        dendriticNoise = Core.atlas.find("terra-dendritic").texture;
-
-        if (dendriticNoise != null) {
-            dendriticNoise.setFilter(TextureFilter.linear);
-            dendriticNoise.setWrap(TextureWrap.repeat);
-        }
+        dendriticNoise = loadRawTexture("dendritic", t -> {
+            t.setFilter(TextureFilter.linear); 
+            t.setWrap(TextureWrap.repeat);
+        });
 
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
             if(dendriticNoise == null) return;
             tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 9f, 1f));
             Draw.z(Layer.light + 1);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 860f, 0.24f, 0.48f, 1f, -0.8f, 0.2f, 4, -1.3f, 0.7f, 0.8f, 0.9f);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.24f, 0.48f, 1f, -0.8f, 0.2f, 4, -1.3f, 0.7f, 0.8f, 0.9f);
             Draw.reset();
         });
     }
 
-    private static Texture loadTex(String name, Cons<Texture> modifier) {
-        Texture tex = new Texture(TerraMod.MOD.root.child("sprites/noise").child(name + (name.endsWith(".png") ? "" : ".png")));
-        modifier.get(tex);
-
-        return tex;
+    private static Texture loadRawTexture(String name, arc.func.Cons<Texture> modifier) {
+        try {
+            String jarPath = Vars.mods.getMod("terra").file.file().getAbsolutePath();
+            
+            try (ZipFile zip = new ZipFile(jarPath)) {
+                ZipEntry entry = zip.getEntry("textures/" + name + ".png");
+                
+                if (entry != null) {
+                    try (InputStream is = zip.getInputStream(entry)) {
+                        Pixmap pixmap = new Pixmap(is);
+                        Texture tex = new Texture(pixmap);
+                        pixmap.dispose();
+                        
+                        modifier.get(tex);
+                        return tex;
+                    }
+                } else {
+                    Log.err("Error, textures/" + name + ".png not found.");
+                }
+            }
+        } catch (Exception e) {
+            Log.err("Error loading texture " + name + ": " + e.getMessage());
+        }
+        return null;
     }
 }
