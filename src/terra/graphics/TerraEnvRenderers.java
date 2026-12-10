@@ -31,7 +31,8 @@ public class TerraEnvRenderers{
         }});
 
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
-            Texture tex = Core.assets.get("sprites/noise/dendritic.png", Texture.class);
+            Texture tex = Core.assets.getOrNull("sprites/noise/dendritic.png", Texture.class);
+            if(tex == null) return;
             tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 9f, 1f));
             Draw.z(Layer.light + 1);
             Weather.drawNoiseLayers(tex, tmpColor, 860f, 0.24f, 0.48f, 1f, -0.8f, 0.2f, 4, -1.3f, 0.7f, 0.8f, 0.9f);
