@@ -23,6 +23,7 @@ import terra.maps.planets.*;
 import terra.mod.*;
 import terra.util.*;
 import terra.special.*;
+import terra.graphics.*;
 import terra.graphics.menu.*;
 import terra.graphics.shaders.*;
 
