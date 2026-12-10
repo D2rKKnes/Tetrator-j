@@ -64,7 +64,6 @@ public class TerraEnvRenderers{
                         }
                         byte[] bytes = buffer.toByteArray();
                         Pixmap pixmap = new Pixmap(bytes);
-                        pixmap.applyAlpha();
                         Texture tex = new Texture(pixmap);
                         pixmap.dispose();
                         
