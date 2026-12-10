@@ -29,7 +29,7 @@ public class TerraEnvRenderers{
         Color heatColor1 = Color.valueOf("643c8c");
         Color heatColor2 = Color.valueOf("7c2626");
         Rand rand = new Rand();
-        dendriticNoise = loadRawTexture("dendritic", t -> {
+        dendriticNoise = loadRawTexture("dendriticAlpha", t -> {
             t.setFilter(TextureFilter.linear); 
             t.setWrap(TextureWrap.repeat);
         });
@@ -41,7 +41,7 @@ public class TerraEnvRenderers{
             float moveY = 0.2f;
             Draw.z(Layer.fogOfWar + 1);
             //Draw.blend(Blending.additive);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1100f, 0.34f, 0.3f, 1f, moveX, moveY, 3, -1.3f, 0.7f, 1.3f, 0.9f);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1100f, 0.36f, 0.3f, 1f, moveX, moveY, 4, -1.3f, 0.7f, 1.3f, 0.9f);
             //Draw.blend();
             Draw.reset();
         });
