@@ -28,8 +28,8 @@ public class TerraEnvRenderers{
         float windSpeed = 0.03f, windAngle = 45f;
         float windx = Mathf.cosDeg(windAngle) * windSpeed, windy = Mathf.sinDeg(windAngle) * windSpeed;
         dendriticNoise = loadTex("dendritic", t -> {
-            t.magFilter = t.minFilter = TextureFilter.linear;
-            t.wrapU = t.wrapV = TextureWrap.repeat;
+            t.setFilter(TextureFilter.linear); 
+            t.setWrap(TextureWrap.repeat);
         });
 
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
