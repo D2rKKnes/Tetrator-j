@@ -29,8 +29,6 @@ public class TerraEnvRenderers{
         Color heatColor1 = Color.valueOf("643c8c");
         Color heatColor2 = Color.valueOf("7c2626");
         Rand rand = new Rand();
-        float windSpeed = 0.03f, windAngle = 45f;
-        float windx = Mathf.cosDeg(windAngle) * windSpeed, windy = Mathf.sinDeg(windAngle) * windSpeed;
         dendriticNoise = loadRawTexture("dendritic", t -> {
             t.setFilter(TextureFilter.linear); 
             t.setWrap(TextureWrap.repeat);
@@ -39,10 +37,12 @@ public class TerraEnvRenderers{
         renderer.addEnvRenderer(TerraEnv.radiation, () -> {
             if(dendriticNoise == null) return;
             tmpColor.set(heatColor1).lerp(heatColor2, Mathf.absin(Time.time, 60f * 5f, 1f));
+            float moveX = -0.8;
+            float moveY = 0.2;
             Draw.z(Layer.fogOfWar + 1);
-            Draw.blend(Blending.additive);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.33f, 0.48f, 1f, -0.8f, 0.2f, 3, -1.3f, 0.7f, 0.8f, 0.9f);
-            Draw.blend();
+            //Draw.blend(Blending.additive);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1160f, 0.4f, 0.3f, 1f, waveX, waveY, 3, -1.3f, 0.7f, 1.3f, 0.9f);
+            //Draw.blend();
             Draw.reset();
         });
     }
