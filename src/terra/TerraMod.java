@@ -9,8 +9,10 @@ import arc.graphics.*;
 import arc.math.*;
 import mindustry.*;
 import mindustry.type.*;
+import mindustry.type.unit.*;
 import mindustry.ctype.*;
 import mindustry.gen.*;
+import mindustry.game.*;
 import mindustry.game.EventType.*;
 import mindustry.mod.*;
 import mindustry.mod.Mods;
@@ -23,9 +25,10 @@ import mindustry.ui.fragments.*;
 import mindustry.content.*;
 import terra.content.*;
 import terra.world.*;
+import terra.world.meta.*;
 import terra.world.blocks.*;
 import terra.world.blocks.multiblock.*;
-import terra.type.units.EntityRegister;
+import terra.type.units.*;
 import terra.maps.planets.*;
 import terra.mod.*;
 import terra.util.*;
@@ -51,6 +54,10 @@ public class TerraMod extends Mod{
 
             for (UnitType unit : Vars.content.units()) {
                 if (unit == TerraUnitTypes.myDoom) continue;
+                if (unit instanceof ErekirUnitType || (unit.envDisabled & Env.scorching) != 0) {
+                    unit.envDisabled |= Env.underwater;
+                    unit.envDisabled |= TerraEnv.radiation;
+                }
                 unit.immunities.remove(TerraStatusEffects.instantDeath);
 
                 if(Core.settings.getBool("vanilaoverhaul", true)){
@@ -65,11 +72,16 @@ public class TerraMod extends Mod{
                 }
 
                 int uSize = Math.max(1, (int) (unit.hitSize / 8f));
-                if(uSize <= 9 && unit.flying && unit.killable && unit.createWreck && !unit.hidden 
+                if(unit.hitSize / 8f <= 3.5f && unit.flying && unit.killable && unit.createWreck && !unit.hidden //don't make them too big
                    && unit != TerraUnitTypes.eternity && unit != TerraUnitTypes.omuraDrone && unit != TerraUnitTypes.endSpawn 
                    || unit == UnitTypes.elude || unit == TerraUnitTypes.wick){
                     FallenUnit fau = new FallenUnit("terra-fallen-" + unit.name);
                     fau.unitName = unit.name;
+                    if(unit instanceof ErekirUnitType){
+                        fau.unitTeam = Team.malis;
+                    }else if(unit instanceof CopisUnitType){
+                        fau.unitTeam = TerraTeams.evarsors;
+                    }
                     // fau.instantDeconstruct = false;
                     // fau.size = uSize; 
                     // if(uSize > 1){
