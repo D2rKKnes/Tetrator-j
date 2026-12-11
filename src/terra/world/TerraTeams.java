@@ -1,6 +1,8 @@
 package terra.world;
 
 import arc.graphics.Color;
+import arc.struct.Seq;
+import arc.util.*;
 import mindustry.game.Team;
 
 public class TerraTeams {
