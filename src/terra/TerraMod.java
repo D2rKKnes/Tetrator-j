@@ -30,6 +30,7 @@ import terra.world.blocks.*;
 import terra.world.blocks.multiblock.*;
 import terra.type.units.*;
 import terra.maps.planets.*;
+import terra.ui.*;
 import terra.mod.*;
 import terra.util.*;
 import terra.special.*;
@@ -109,6 +110,9 @@ public class TerraMod extends Mod{
                     fau.localizedName = (Core.bundle.get("block.terra-fallen-unit-placeholder") + ": " + unit.localizedName);
                 }
             }
+            
+            // setup UI
+            UIHandler.init();
             
             Planets.verilus.generator = new VerilusAsteroidGenerator();
             Liquids.gallium.uiIcon = Core.atlas.find("liquid-gallium");
