@@ -120,6 +120,7 @@ public class TerraMod extends Mod{
         TerraEnvRenderers.init();
         TerraIcons.init();
         TerraSettings.init();
+        TerraTeams.load();
         UnitsRarity.init();
     }
     
