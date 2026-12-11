@@ -39,8 +39,11 @@ public class TerraEnvRenderers{
             float moveX = -0.75f;
             float moveY = 0.16f;
             Draw.z(Layer.fogOfWar + 1);
+            Draw.color(tmpColor.cpy().mul(0.7f).a(0.2f));
+            Draw.rect();
+            Draw.color();
             //Draw.blend(Blending.additive);
-            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 950f, 0.4f, 0.3f, 1f, moveX, moveY, 4, -1.3f, 0.75f, 0.8f, 0.9f);
+            Weather.drawNoiseLayers(dendriticNoise, tmpColor, 1100f, 0.4f, 0.3f, 1f, moveX, moveY, 4, -1.3f, 0.75f, 0.85f, 0.9f);
             //Draw.blend();
             Draw.reset();
         });
