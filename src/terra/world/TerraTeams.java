@@ -8,7 +8,7 @@ public class TerraTeams {
 
     public static void load() {
         evarsors = newTeamAll(219, "evarsors", Color.valueOf("9095ff"), Color.valueOf("b3ceff"), Color.valueOf("9095ff"), Color.valueOf("514ebf"));
-        ocult = newTeam(104, "ocult", Color.valueOf("e13131"));
+        occult = newTeam(104, "occult", Color.valueOf("e13131"));
     }
     private static Team newTeam(int id, String name, Color color) {Team team = Team.get(id);
         team.name = name;
