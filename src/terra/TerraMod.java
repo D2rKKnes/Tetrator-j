@@ -48,15 +48,23 @@ public class TerraMod extends Mod{
     public static Mods.LoadedMod MOD;
     public TerraMod(){
         TerraTeams.load();
-        Events.on(AtlasPackEvent.class, e -> {
-            for (Block block : Vars.content.blocks()) {
-                if (block.minfo.mod == null) {
-                    block.createIcons(e.multiPacker);
-                }
-            }
-        });
         
         Events.on(ClientLoadEvent.class, e -> {
+            if (!Vars.headless) {
+                MultiPacker packer = new MultiPacker();
+                try {
+                    for (Block block : Vars.content.blocks()) {
+                        if (block.minfo.mod != null || block.teamRegion == null || !block.teamRegion.found()) continue;
+                        block.createIcons(packer);
+                    }
+                    packer.flush(Texture.TextureFilter.nearest, Core.atlas);
+                } catch (Exception ex) {
+                    Log.err("Failed to generate vanilla team icons", ex);
+                } finally {
+                    packer.dispose();
+                }
+            }
+            
             try{
                 Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new TerraMenuRenderer());
             }catch(Exception ex){
