@@ -51,18 +51,9 @@ public class TerraMod extends Mod{
         TerraTeams.load();
         
         Events.on(ClientLoadEvent.class, e -> {
-            if (!Vars.headless) {
-                MultiPacker packer = new MultiPacker();
-                try {
-                    for (Block block : Vars.content.blocks()) {
-                        if (block.minfo.mod != null || block.teamRegion == null || !block.teamRegion.found()) continue;
-                        block.createIcons(packer);
-                    }
-                    packer.flush(Texture.TextureFilter.nearest, Core.atlas);
-                } catch (Exception ex) {
-                    Log.err("Failed to generate vanilla team icons", ex);
-                } finally {
-                    packer.dispose();
+            for (Block block : Vars.content.blocks()) {
+                if (block.minfo.mod == MOD && !block.name.startsWith("terra-")) {
+                    block.minfo.mod = null;
                 }
             }
             
@@ -186,5 +177,11 @@ public class TerraMod extends Mod{
         }
         TerraVanilaTree.load();
         TerraVerilusTree.load();
+
+        for (Block block : Vars.content.blocks()) {
+            if (block.minfo.mod == null && Core.atlas.has(block.name + "-team")) {
+                block.minfo.mod = MOD;
+            }
+        }
     }
 }
