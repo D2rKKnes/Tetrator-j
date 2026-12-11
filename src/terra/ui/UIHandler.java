@@ -15,6 +15,7 @@ import mindustry.graphics.*;
 import mindustry.mod.Mods;
 import mindustry.ui.Styles;
 import mindustry.ui.dialogs.PlanetDialog;
+import terra.world.*;
 
 import static arc.Core.*;
 import static mindustry.Vars.*;
