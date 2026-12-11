@@ -4,7 +4,7 @@ import arc.graphics.Color;
 import mindustry.game.Team;
 
 public class TerraTeams {
-    public static Team evarsoros, ocult;
+    public static Team evarsors, occult;
 
     public static void load() {
         evarsors = newTeamAll(219, "evarsors", Color.valueOf("9095ff"), Color.valueOf("b3ceff"), Color.valueOf("9095ff"), Color.valueOf("514ebf"));
