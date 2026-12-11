@@ -24,6 +24,7 @@ import static mindustry.Vars.*;
 
 public class TerraEnvRenderers{
     private static final Color tmpColor = new Color();
+    private static final Color solidTint = new Color();
     private static Texture dendriticNoise;
     public static void init(){
         Color heatColor1 = Color.valueOf("643c8c");
