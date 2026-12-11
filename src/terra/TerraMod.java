@@ -50,13 +50,7 @@ public class TerraMod extends Mod{
     public TerraMod(){
         TerraTeams.load();
         
-        Events.on(ClientLoadEvent.class, e -> {
-            for (Block block : Vars.content.blocks()) {
-                if (block.minfo.mod == MOD && !block.name.startsWith("terra-")) {
-                    block.minfo.mod = null;
-                }
-            }
-            
+        Events.on(ClientLoadEvent.class, e -> {       
             try{
                 Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new TerraMenuRenderer());
             }catch(Exception ex){
@@ -177,11 +171,5 @@ public class TerraMod extends Mod{
         }
         TerraVanilaTree.load();
         TerraVerilusTree.load();
-
-        for (Block block : Vars.content.blocks()) {
-            if (block.minfo.mod == null && Core.atlas.has(block.name + "-team")) {
-                block.minfo.mod = MOD;
-            }
-        }
     }
 }
