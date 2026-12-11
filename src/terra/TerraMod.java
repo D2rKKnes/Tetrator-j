@@ -47,6 +47,14 @@ public class TerraMod extends Mod{
     public static Mods.LoadedMod MOD;
     public TerraMod(){
         TerraTeams.load();
+        Events.on(AtlasPackEvent.class, e -> {
+            for (Block block : Vars.content.blocks()) {
+                if (block.minfo.mod == null) {
+                    block.createIcons(e.multiPacker);
+                }
+            }
+        });
+        
         Events.on(ClientLoadEvent.class, e -> {
             try{
                 Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new TerraMenuRenderer());
