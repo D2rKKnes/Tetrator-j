@@ -11,6 +11,7 @@ import mindustry.*;
 import mindustry.type.*;
 import mindustry.type.unit.*;
 import mindustry.ctype.*;
+import mindustry.graphics.*;
 import mindustry.gen.*;
 import mindustry.game.*;
 import mindustry.game.EventType.*;
