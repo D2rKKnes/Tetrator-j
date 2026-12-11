@@ -14,6 +14,7 @@ import mindustry.ctype.*;
 import mindustry.gen.*;
 import mindustry.game.*;
 import mindustry.game.EventType.*;
+import mindustry.meta.*;
 import mindustry.mod.*;
 import mindustry.mod.Mods;
 import mindustry.net.*;
