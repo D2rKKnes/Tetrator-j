@@ -41,6 +41,7 @@ public class TerraMod extends Mod{
     public static AntiCheat antiCheat;
     public static Mods.LoadedMod MOD;
     public TerraMod(){
+        TerraTeams.load();
         Events.on(ClientLoadEvent.class, e -> {
             try{
                 Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new TerraMenuRenderer());
@@ -121,7 +122,6 @@ public class TerraMod extends Mod{
         TerraEnvRenderers.init();
         TerraIcons.init();
         TerraSettings.init();
-        TerraTeams.load();
         UnitsRarity.init();
     }
     
