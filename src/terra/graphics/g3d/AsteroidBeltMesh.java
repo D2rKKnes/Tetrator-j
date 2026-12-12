@@ -42,6 +42,8 @@ public class AsteroidBeltMesh extends PlanetMesh{
     public Color color = Color.valueOf("3a3a3a");
     public Color tint = Color.valueOf("7a6a5a");
 
+    public boolean lockRotation = true;
+
     private boolean ready;
     private GenericMesh belt;
     private final Mat3D mat = new Mat3D();
@@ -67,7 +69,7 @@ public class AsteroidBeltMesh extends PlanetMesh{
             float cz = Mathf.sin(ang) * dist * planet.radius;
 
             GenericMesh rock = new NoiseMesh(planet, seed + i * 2, divisions, size, octaves, persistence, noiseScale, noiseMag, color, tinted, tintOctaves, tintPersist, tintScale, tintThresh);
-            Mat3D place = new Mat3D().translate(cx, cy, cz).rotate(Vec3.Y, (Mathf.atan2(cz, cx) + Mathf.PI) * Mathf.radDeg);
+            Mat3D place = new Mat3D().translate(cx, cy, cz).rotate(Vec3.Y, (Mathf.atan2(cz, cx) + 0) * Mathf.radDeg);
 
             rocks.add(new MatMesh(rock, place));
         }
@@ -80,9 +82,15 @@ public class AsteroidBeltMesh extends PlanetMesh{
     public void render(PlanetParams params, Mat3D projection, Mat3D transform){
         if(!ready) init();
 
-        mat.set(transform)
-           .rotate(Vec3.X, tilt)
-           .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
+        if(lockRotation){
+            mat.setToTranslation(planet.position)
+               .rotate(Vec3.X, tilt)
+               .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
+        } else {
+            mat.set(transform)
+               .rotate(Vec3.X, tilt)
+               .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
+        }
 
         belt.render(params, projection, mat);
     }
