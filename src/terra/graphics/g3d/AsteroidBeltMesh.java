@@ -79,7 +79,7 @@ public class AsteroidBeltMesh extends PlanetMesh{
     
         @Override
         public void render(PlanetParams params, Mat3D projection, Mat3D transform){
-            tmp.set(localPos).mul(transform);
+            transform.mul(localPos, tmp);
             light.dir.set(host.solarSystem.position).sub(tmp).nor();
             inner.render(params, projection, transform);
         }
@@ -107,6 +107,7 @@ public class AsteroidBeltMesh extends PlanetMesh{
             float cy = y * planet.radius;
             float cz = Mathf.sin(ang) * dist * planet.radius;
 
+            Vec3 localPos = new Vec3(cx, cy, cz);
             GenericMesh rock = new NoiseMesh(
                     light,
                     seed + i * 2,
