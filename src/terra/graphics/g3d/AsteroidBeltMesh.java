@@ -55,6 +55,8 @@ public class AsteroidBeltMesh extends PlanetMesh{
     
         BeltLightPlanet(String name, float radius){
             super(name, null, radius);
+            hasAtmosphere = false; 
+            bloom = false;
         }
     
         @Override
@@ -70,26 +72,31 @@ public class AsteroidBeltMesh extends PlanetMesh{
         final Vec3 localPos = new Vec3();
         final Vec3 tmp = new Vec3();
         final float[] posBuf = new float[3];
-    
+
         LitAsteroidMesh(GenericMesh inner, BeltLightPlanet light, Planet host, Vec3 localPos){
             this.inner = inner;
             this.light = light;
             this.host = host;
             this.localPos.set(localPos);
         }
-    
+
         @Override
         public void render(PlanetParams params, Mat3D projection, Mat3D transform){
             posBuf[0] = localPos.x;
             posBuf[1] = localPos.y;
             posBuf[2] = localPos.z;
-        
             Mat3D.mulVec(transform.val, posBuf);
             tmp.set(posBuf[0], posBuf[1], posBuf[2]);
-            light.dir.set(host.solarSystem.position).sub(tmp).nor();
+
+            light.dir.set(-tmp.x, -tmp.y, -tmp.z).nor();
+            Planet oldPlanet = params.planet;
+            params.planet = light;
+
             inner.render(params, projection, transform);
+
+            params.planet = oldPlanet;
         }
-    
+
         @Override
         public void dispose(){
             inner.dispose();
