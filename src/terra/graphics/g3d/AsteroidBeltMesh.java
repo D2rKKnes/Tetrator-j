@@ -79,7 +79,7 @@ public class AsteroidBeltMesh extends PlanetMesh{
                     tintOctaves, tintPersist, tintScale, tintThresh
             );
 
-            Mat3D place = new Mat3D().translate(cx, cy, cz).rotate(Vec3.Y, (Mathf.atan2(cz, cx) + Mathf.halfPi) * Mathf.radDeg);
+            Mat3D place = new Mat3D().translate(cx, cy, cz).rotate(Vec3.Y, (Mathf.atan2(cz, cx) + 0) * Mathf.radDeg);
 
             rocks.add(new MatMesh(rock, place));
         }
@@ -91,10 +91,13 @@ public class AsteroidBeltMesh extends PlanetMesh{
     @Override
     public void render(PlanetParams params, Mat3D projection, Mat3D transform){
         if(!ready) init();
-    
-        mat.set(transform)
-           .rotate(Vec3.X, tilt)
-           .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
+
+        transform.getTranslation(Tmp.v31);
+        
+        mat.idt()
+            .translate(Tmp.v31)
+            .rotate(Vec3.X, tilt)
+            .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
     
         belt.render(params, projection, mat);
     }
