@@ -155,6 +155,7 @@ public class TerraPlanets{
             accessible = false;
             alwaysUnlocked = false;
             drawOrbit = false;
+            lockRotation = true;
             orbitRadius = 0.001f;
             icon = "terra-asteroid-belt";
             iconColor = TerraItems.carbon.color.cpy();
