@@ -42,8 +42,6 @@ public class AsteroidBeltMesh extends PlanetMesh{
     public Color color = Color.valueOf("3a3a3a");
     public Color tint = Color.valueOf("7a6a5a");
 
-    public boolean lockRotation = true;
-
     private boolean ready;
     private GenericMesh belt;
     private final Mat3D mat = new Mat3D();
@@ -82,15 +80,9 @@ public class AsteroidBeltMesh extends PlanetMesh{
     public void render(PlanetParams params, Mat3D projection, Mat3D transform){
         if(!ready) init();
 
-        if(lockRotation){
-            mat.setToTranslation(planet.position)
-               .rotate(Vec3.X, tilt)
-               .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
-        } else {
-            mat.set(transform)
-               .rotate(Vec3.X, tilt)
-               .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
-        }
+        mat.set(transform)
+           .rotate(Vec3.X, tilt)
+           .rotate(Vec3.Y, Time.globalTime / 60f * orbitSpeed * Mathf.PI2);
 
         belt.render(params, projection, mat);
     }
