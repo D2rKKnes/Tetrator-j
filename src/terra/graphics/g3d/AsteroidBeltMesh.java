@@ -67,7 +67,7 @@ public class AsteroidBeltMesh extends PlanetMesh{
             float cz = Mathf.sin(ang) * dist * planet.radius;
 
             GenericMesh rock = new NoiseMesh(planet, seed + i * 2, divisions, size, octaves, persistence, noiseScale, noiseMag, color, tinted, tintOctaves, tintPersist, tintScale, tintThresh);
-            Mat3D place = new Mat3D().translate(cx, cy, cz).rotate(Vec3.Y, (Mathf.atan2(cz, cx) + Mathf.HalfPi) * Mathf.radDeg);
+            Mat3D place = new Mat3D().translate(cx, cy, cz).rotate(Vec3.Y, (Mathf.atan2(cz, cx) + Mathf.halfPi) * Mathf.radDeg);
 
             rocks.add(new MatMesh(rock, place));
         }
