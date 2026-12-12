@@ -53,6 +53,14 @@ public class BetterPlanet extends Planet{
     }
 
     @Override
+    public float getOrbitAngle(){
+        if(lockRotation){
+            return 0f; 
+        }
+        return super.getOrbitAngle();
+    }
+
+    @Override
     public void drawAtmosphere(Mesh atmosphere, Camera3D cam){
         Gl.depthMask(false);
         Blending.additive.apply();
