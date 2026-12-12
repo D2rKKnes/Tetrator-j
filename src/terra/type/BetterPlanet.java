@@ -23,6 +23,7 @@ import static mindustry.Vars.*;
  */
 public class BetterPlanet extends Planet{
     public @Nullable FrameBuffer depthBuffer;
+    public boolean lockRotation = false;
 
     public BetterPlanet(String name, Planet parent, float radius){
         super(name, parent, radius);
@@ -41,6 +42,14 @@ public class BetterPlanet extends Planet{
     @Override
     public void load(){
         super.load();
+    }
+
+    @Override
+    public float getRotation(){
+        if(lockRotation){
+            return 0f; 
+        }
+        return super.getRotation();
     }
 
     @Override
