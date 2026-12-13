@@ -31,7 +31,7 @@ public class TerraItems{
             // tantaliumAmmo1, tantaliumAmmo2, tantaliumAmmo3,
             // gravititeAmmo1, gravititeAmmo2, gravititeAmmo3,
             //other and unused
-            fish, cryotite, chippedFish, money, moneyStack, wonderflesh,
+            fish, cryotite, terminusAlloy, chippedFish, money, moneyStack, wonderflesh,
             e5821;
 
     public static void load(){
@@ -233,6 +233,13 @@ public class TerraItems{
         // gravititeAmmo2 = new AdvancedItem("gravitite-medium-ammo", silver.color.cpy().mul(0.8f));
         // gravititeAmmo3 = new AdvancedItem("gravitite-heavy-ammo", silver.color.cpy().mul(0.7f));
 
+        terminusAlloy = new AdvancedItem("terminus-alloy"){{
+            color = Color.valueOf("ff474a");
+            cost = 5f;
+            hardness = 6;
+            healthScaling = 30f;
+            frames = 12;
+        }};
         fish = new AdvancedItem("fish", Color.valueOf("807e7f"), true){{
             cost = 0.1f;
             hardness = 0;
