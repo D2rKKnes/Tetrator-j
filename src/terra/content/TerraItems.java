@@ -243,13 +243,13 @@ public class TerraItems{
             frames = 12;
         }};
         terminusFragment = new AdvancedItem("terminus-fragment"){{
-            color = Color.valueOf("ff474a");
+            color = Color.valueOf("ffd1d1");
             cost = 3f;
             hardness = 5;
             charge = 10f;
         }};
         terminusCell = new AdvancedItem("terminus-cell"){{
-            color = Color.valueOf("ff474a");
+            color = Color.valueOf("ff474a").lerp(darkSteel.color.cpy(), 0.5f);
             cost = 8f;
             hardness = 5;
             healthScaling = 5f;
@@ -259,7 +259,7 @@ public class TerraItems{
             frameTime = 3f;
         }};
         terminusVoid = new AdvancedItem("terminus-void"){{
-            color = Color.valueOf("ff474a");
+            color = Color.valueOf("d91416").lerp(Color.black.cpy(), 0.8f);
             cost = 15f;
             healthScaling = -0.5f;
             frames = 5;
