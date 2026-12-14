@@ -30,8 +30,10 @@ public class TerraItems{
             //copis - ammo (SCRAPPED)
             // tantaliumAmmo1, tantaliumAmmo2, tantaliumAmmo3,
             // gravititeAmmo1, gravititeAmmo2, gravititeAmmo3,
+            //occult
+            terminusAlloy, terminusFragment, terminusCell, terminusVoid, 
             //other and unused
-            fish, cryotite, terminusAlloy, chippedFish, money, moneyStack, wonderflesh,
+            fish, cryotite, chippedFish, money, moneyStack, wonderflesh,
             e5821;
 
     public static void load(){
@@ -240,6 +242,30 @@ public class TerraItems{
             healthScaling = 30f;
             frames = 12;
         }};
+        terminusFragment = new AdvancedItem("terminus-fragment"){{
+            color = Color.valueOf("ff474a");
+            cost = 3f;
+            hardness = 5;
+            charge = 10f;
+        }};
+        terminusCell = new AdvancedItem("terminus-cell"){{
+            color = Color.valueOf("ff474a");
+            cost = 8f;
+            hardness = 5;
+            healthScaling = 5f;
+            charge = 30f;
+            explosiveness = 5f;
+            frames = 9;
+            frameTime = 3f;
+        }};
+        terminusVoid = new AdvancedItem("terminus-void"){{
+            color = Color.valueOf("ff474a");
+            cost = 15f;
+            healthScaling = -0.5f;
+            frames = 5;
+            transitionFrames = 4;
+        }};
+        
         fish = new AdvancedItem("fish", Color.valueOf("807e7f"), true){{
             cost = 0.1f;
             hardness = 0;
