@@ -5093,7 +5093,7 @@ public class TerraUnitTypes {
                     }};
                 }};
             }},
-            new SpeedUpWeapon("terra-end-small-mount"){{
+            new Weapon("terra-end-small-mount"){{
                 x = 62f / 4f;
                 y = 15f / 4f;
                 rotate = true;
@@ -5101,9 +5101,6 @@ public class TerraUnitTypes {
                 shootY = 10;
                 reload = 62f;
                 cooldownTime = 60f;
-                accelPerShot = 0.5f;
-                minReload = reload / 2f;
-                accelCooldownWaitTime = reload * 3f;
 
                 bullet = new ShrapnelBulletType() {{
                     length = 178;
@@ -5472,16 +5469,13 @@ public class TerraUnitTypes {
                     smokeEffect = Fx.none;
                 }};
             }};
-            Weapon smallMount = new SpeedUpWeapon("terra-end-small-mount"){{
+            Weapon smallMount = new Weapon("terra-end-small-mount"){{
                 rotate = true;
                 rotateSpeed = 9;
                 shootY = 10;
                 recoil = 2f;
                 reload = 49f;
                 cooldownTime = 60f;
-                accelPerShot = 0.4f;
-                minReload = reload / 2f;
-                accelCooldownWaitTime = reload * 3f;
                 ejectEffect = Fx.casing1;
                 shoot = new ShootMulti(new ShootHelix(), new ShootPattern() {{
                     shots = 3;
