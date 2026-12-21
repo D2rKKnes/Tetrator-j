@@ -4877,10 +4877,10 @@ public class TerraUnitTypes {
             softShadowScl = 0.7f;
             faceTarget = false;
 
-            trailLength = 14;
+            trailLength = 19;
             waveTrailX = 12f / 4f;
             waveTrailY = -60f / 4f;
-            trailScl = 1f;
+            trailScl = 1.3f;
 
             moveSoundVolume = 0.3f;
             moveSound = Sounds.shipMove;
@@ -4890,18 +4890,18 @@ public class TerraUnitTypes {
                 StatusEffects.muddy, StatusEffects.slow, StatusEffects.wet, TerraStatusEffects.zapped, StatusEffects.shocked
             );
 
-            abilities.add(new DamageEnergyFieldAbility(30f, 40f, hitSize * 5f){{
+            abilities.add(new DamageEnergyFieldAbility(40f, 40f, hitSize * 5f){{
                 status = TerraStatusEffects.zapped;
                 statusDuration = 60f * 4f;
                 maxTargets = 8;
-                y = 0f;
+                y = -5f;
                 color = Color.valueOf("c1bdff");
                 sectors = 4;
-                effectRadius = 3.3f;
+                effectRadius = 2.8f;
             }});
 
             weapons.add(new Weapon("terra-tandem-mount"){{
-                reload = 50f;
+                reload = 47.5f;
                 x = -21f / 4f;
                 y = 18f / 4;
                 shootX = 3.5f / 4f;
@@ -4912,11 +4912,11 @@ public class TerraUnitTypes {
                 inaccuracy = 4f;
                 shoot = new ShootPattern(){{
                     shots = 3;
-                    shotDelay = 7f;
+                    shotDelay = 6f;
                 }};
                 shootSound = TerraSounds.shootAlt2;
                 
-                bullet = new BasicBulletType(5.3f, 20){{
+                bullet = new BasicBulletType(5.3f, 30){{
                     sprite = "terra-plasma";
                     velocityScaleRandMin = 0.9f;
                     width = height = 7f;
