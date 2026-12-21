@@ -73,6 +73,7 @@ public class TerraUnitTypes {
     noise, push, shake, aftershock,
     dart, arrow,
     //other copis
+    tandem, 
     //missiles
     flightLeadMissile, flightTitaniumMissile, flightMetaglassMissile, 
     aircraftThoriumMissile, aircraftThermoxiteMissile, aircraftFissileMissile, 
@@ -4861,6 +4862,67 @@ public class TerraUnitTypes {
                             Drawf.tri(e.x, e.y, 2f * 0.5f, rad * 0.5f, j * 180f);
                         }
                     });
+                }};
+            }});
+        }};
+
+        tandem = new CopisUnitType("tandem"){{
+            speed = 0.8f;
+            drag = 0.13f;
+            hitSize = 15f;
+            health = 2000;
+            armor = 15f;
+            accel = 0.35f;
+            rotateSpeed = 3f;
+            faceTarget = false;
+
+            trailLength = 13;
+            waveTrailX = 12f / 4f;
+            waveTrailY = 60f / 4f;
+            trailScl = 1f;
+
+            moveSoundVolume = 0.3f;
+            moveSound = Sounds.shipMove;
+
+            constructor = UnitWaterMove::create;
+            immunities = ObjectSet.with(
+                StatusEffects.muddy, StatusEffects.slow, StatusEffects.wet
+            );
+
+            weapons.add(new Weapon("terra-tandem-mount"){{
+                reload = 50f;
+                x = 21f / 4f;
+                y = 18f / 4;
+                shootX = 3.5f / 4f;
+                shootY = 15f / 4f;
+                rotate = true;
+                rotateSpeed = 4f;
+                mirror = true;
+                inaccuracy = 4f;
+                shoot = new ShootPattern(){{
+                    shots = 8;
+                    shotDelay = 2f;
+                }};
+                shootSound = TerraSounds.shootAlt2;
+                
+                bullet = new BasicBulletType(2.7f, 20){{
+                    sprite = "terra-plasma";
+                    velocityScaleRandMin = 0.9f;
+                    width = height = 7f;
+                    shrinkX = shrinkY = 0.1f;
+                    despawnHit = true;
+                    reflectable = false;
+                    drag = 0.01f;
+                    splashDamageRadius = 24f;
+                    splashDamage = 50f;
+                    buildingDamageMultiplied = 0.75f;
+                    lifetime = 75f;
+                    lightOpacity = 0.5f;
+                    trailWidth = 1.3f;
+                    trailLength = 6;
+                    trailColor = backColor = hitColor = lightColor = Color.valueOf("c1bdff");
+                    frontColor = Color.valueOf("ebeeff");
+                    hitEffect = despawnEffect = TerraFx.circleFadeSmall;
                 }};
             }});
         }};
