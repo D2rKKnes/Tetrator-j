@@ -4867,6 +4867,7 @@ public class TerraUnitTypes {
         }};
 
         tandem = new CopisUnitType("tandem"){{
+            hideDetails = false;
             speed = 0.8f;
             drag = 0.13f;
             hitSize = 15f;
