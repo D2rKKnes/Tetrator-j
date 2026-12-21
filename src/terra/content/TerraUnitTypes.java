@@ -4871,14 +4871,15 @@ public class TerraUnitTypes {
             drag = 0.13f;
             hitSize = 15f;
             health = 2000;
-            armor = 15f;
+            armor = 13f;
             accel = 0.35f;
             rotateSpeed = 3f;
+            softShadowScl = 0.7f;
             faceTarget = false;
 
-            trailLength = 13;
+            trailLength = 14;
             waveTrailX = 12f / 4f;
-            waveTrailY = 60f / 4f;
+            waveTrailY = -60f / 4f;
             trailScl = 1f;
 
             moveSoundVolume = 0.3f;
@@ -4886,12 +4887,22 @@ public class TerraUnitTypes {
 
             constructor = UnitWaterMove::create;
             immunities = ObjectSet.with(
-                StatusEffects.muddy, StatusEffects.slow, StatusEffects.wet
+                StatusEffects.muddy, StatusEffects.slow, StatusEffects.wet, TerraStatusEffects.zapped, StatusEffects.shocked
             );
+
+            abilities.add(new DamageEnergyFieldAbility(30f, 40f, hitSize * 5f){{
+                status = TerraStatusEffects.zapped;
+                statusDuration = 60f * 4f;
+                maxTargets = 8;
+                y = 0f;
+                color = Color.valueOf("c1bdff");
+                sectors = 4;
+                effectRadius = 3.3f;
+            }});
 
             weapons.add(new Weapon("terra-tandem-mount"){{
                 reload = 50f;
-                x = 21f / 4f;
+                x = -21f / 4f;
                 y = 18f / 4;
                 shootX = 3.5f / 4f;
                 shootY = 15f / 4f;
@@ -4900,12 +4911,12 @@ public class TerraUnitTypes {
                 mirror = true;
                 inaccuracy = 4f;
                 shoot = new ShootPattern(){{
-                    shots = 8;
-                    shotDelay = 2f;
+                    shots = 3;
+                    shotDelay = 7f;
                 }};
                 shootSound = TerraSounds.shootAlt2;
                 
-                bullet = new BasicBulletType(2.7f, 20){{
+                bullet = new BasicBulletType(5.3f, 20){{
                     sprite = "terra-plasma";
                     velocityScaleRandMin = 0.9f;
                     width = height = 7f;
@@ -4916,7 +4927,7 @@ public class TerraUnitTypes {
                     splashDamageRadius = 24f;
                     splashDamage = 50f;
                     buildingDamageMultiplier = 0.75f;
-                    lifetime = 75f;
+                    lifetime = 40f;
                     lightOpacity = 0.5f;
                     trailWidth = 1.3f;
                     trailLength = 6;
@@ -4924,10 +4935,11 @@ public class TerraUnitTypes {
                     frontColor = Color.valueOf("ebeeff");
                     parts.add(new FlarePart(){{
                         color1 = backColor;
-                        radius = radiusTo = 8;
+                        radius = radiusTo = 10;
                         stroke = 2f;
                         sides = 2;
                     }});
+                    smokeEffect = Fx.shootSmokeSquare;
                     hitEffect = despawnEffect = TerraFx.circleFadeSmall;
                 }};
             }});
