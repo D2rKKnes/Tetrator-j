@@ -4915,13 +4915,19 @@ public class TerraUnitTypes {
                     drag = 0.01f;
                     splashDamageRadius = 24f;
                     splashDamage = 50f;
-                    buildingDamageMultiplied = 0.75f;
+                    buildingDamageMultiplier = 0.75f;
                     lifetime = 75f;
                     lightOpacity = 0.5f;
                     trailWidth = 1.3f;
                     trailLength = 6;
                     trailColor = backColor = hitColor = lightColor = Color.valueOf("c1bdff");
                     frontColor = Color.valueOf("ebeeff");
+                    parts.add(new FlarePart(){{
+                        color1 = backColor;
+                        radius = radiusTo = 8;
+                        stroke = 2f;
+                        sides = 2;
+                    }});
                     hitEffect = despawnEffect = TerraFx.circleFadeSmall;
                 }};
             }});
