@@ -68,15 +68,14 @@ public class TerraIcons{
         int offsetY = (iconSize - targetH) / 2;
 
         Pixmap scaled = new Pixmap(iconSize, iconSize);
+        Pixmap.setFilter(Pixmap.Filter.NearestNeighbour);
         scaled.draw(src, 0, 0, src.width, src.height, offsetX, offsetY, targetW, targetH, true);
-        Pixmap outlined = scaled.outline(Color.valueOf("454545"), borderWidth);
         scaled.each((x, y) -> {
             int c = scaled.getRaw(x, y);
-            if((c & 0xff) > 0){
-                arc.util.Tmp.c1.set(c).mul(team.color);
-                scaled.setRaw(x, y, arc.util.Tmp.c1.rgba());
-            }
+            if((c & 0xff) < 128) scaled.setRaw(x, y, 0);
+            else scaled.setRaw(x, y, c | 0xff);
         });
+        Pixmap outlined = scaled.outline(Color.valueOf("454545"), borderWidth);
 
         String regionName = "terra-team-ui-" + team.name;
         Page page = UI.packer.getPages().first();
