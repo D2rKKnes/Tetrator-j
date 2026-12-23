@@ -20,21 +20,19 @@ public class TerraIcons{
     eyeBleeding, eyeMelting, sunIcon, moonIcon, pulsarIcon, nanPlanetIcon;
     private static final int iconSize = 32;
 
-    public static void initEvents(){
-        Events.on(AtlasPackEvent.class, e -> {
-            if(Vars.headless) return;
-            packTeamIcon(e.packer, Team.blue.name, "terra-team-blue");
-            packTeamIcon(e.packer, Team.green.name, "terra-team-green");
-            packTeamIcon(e.packer, TerraTeams.evarsors.name, "terra-team-evarsors");
-            packTeamIcon(e.packer, TerraTeams.occult.name, "terra-team-occult");
-        });
-        Events.on(ClientLoadEvent.class, e -> {
-            if(Vars.headless) return;
-            registerTeamEmoji(Team.blue);
-            registerTeamEmoji(Team.green);
-            registerTeamEmoji(TerraTeams.evarsors);
-            registerTeamEmoji(TerraTeams.occult);
-        });
+    public static void packTeamIcons(MultiPacker packer){
+        if(Vars.headless) return;
+        packTeamIcon(packer, Team.blue.name, "terra-team-blue");
+        packTeamIcon(packer, Team.green.name, "terra-team-green");
+        packTeamIcon(packer, TerraTeams.evarsors.name, "terra-team-evarsors");
+        packTeamIcon(packer, TerraTeams.occult.name, "terra-team-occult");
+    }
+    public static void loadTeamEmojis(){
+        if(Vars.headless) return;
+        registerTeamEmoji(Team.blue);
+        registerTeamEmoji(Team.green);
+        registerTeamEmoji(TerraTeams.evarsors);
+        registerTeamEmoji(TerraTeams.occult);
     }
 
     public static void init(){
