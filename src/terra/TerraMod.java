@@ -49,9 +49,9 @@ public class TerraMod extends Mod{
     public static Mods.LoadedMod MOD;
     public TerraMod(){
         TerraTeams.load();
-        TerraIcons.initEvents();
         
-        Events.on(ClientLoadEvent.class, e -> {       
+        Events.on(ClientLoadEvent.class, e -> {     
+            TerraIcons.loadTeamEmojis();
             try{
                 Reflect.set(MenuFragment.class, Vars.ui.menufrag, "renderer", new TerraMenuRenderer());
             }catch(Exception ex){
@@ -134,6 +134,12 @@ public class TerraMod extends Mod{
         Events.on(DisposeEvent.class, e -> {
             TerraCacheLayer.dispose();
         });
+    }
+
+    @Override
+    public void packSprites(MultiPacker packer){
+        super.packSprites(packer);
+        TerraIcons.packTeamIcons(packer);
     }
     
     @Override
