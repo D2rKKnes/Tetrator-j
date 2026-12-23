@@ -4878,7 +4878,7 @@ public class TerraUnitTypes {
             softShadowScl = 0.7f;
             faceTarget = false;
 
-            trailLength = 19;
+            trailLength = 21;
             waveTrailX = 12f / 4f;
             waveTrailY = -60f / 4f;
             trailScl = 1.3f;
@@ -4887,8 +4887,9 @@ public class TerraUnitTypes {
             moveSound = Sounds.shipMove;
 
             constructor = UnitWaterMove::create;
-            immunities = ObjectSet.with(
-                StatusEffects.muddy, StatusEffects.slow, StatusEffects.wet, TerraStatusEffects.zapped, StatusEffects.shocked
+            immunities.addAll(
+                StatusEffects.muddy, StatusEffects.slow, StatusEffects.wet, 
+                TerraStatusEffects.zapped, StatusEffects.shocked
             );
 
             abilities.add(new DamageEnergyFieldAbility(40f, 40f, hitSize * 5f){{
