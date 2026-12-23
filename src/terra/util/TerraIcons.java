@@ -2,17 +2,16 @@ package terra.util;
 
 import arc.*;
 import arc.graphics.*;
-import arc.graphics.Texture.*;
 import arc.graphics.g2d.*;
-import arc.graphics.g2d.PixmapPacker.*;
-import arc.graphics.g2d.TextureAtlas.*;
 import arc.math.*;
-import arc.math.geom.*;
 import arc.scene.style.*;
 import arc.struct.*;
 import mindustry.*;
 import mindustry.game.*;
+import mindustry.game.EventType.*;
 import mindustry.gen.*;
+import mindustry.graphics.*;
+import mindustry.graphics.MultiPacker.*;
 import mindustry.ui.*;
 import terra.world.*;
 
@@ -26,8 +25,8 @@ public class TerraIcons{
             if(Vars.headless) return;
             packTeamIcon(e.packer, Team.blue.name, "terra-team-blue");
             packTeamIcon(e.packer, Team.green.name, "terra-team-green");
-            packTeamIcon(e.packer, TerraTeam.evarsors.name, "terra-team-evarsors");
-            packTeamIcon(e.packer, TerraTeam.occult.name, "terra-team-occult");
+            packTeamIcon(e.packer, TerraTeams.evarsors.name, "terra-team-evarsors");
+            packTeamIcon(e.packer, TerraTeams.occult.name, "terra-team-occult");
         });
         Events.on(ClientLoadEvent.class, e -> {
             if(Vars.headless) return;
