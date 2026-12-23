@@ -76,8 +76,8 @@ public class TerraIcons{
                 scaled.setRaw(x, y, arc.util.Tmp.c1.rgba());
             }
         });
-        PixmapRegion region = new PixmapRegion(scaled);
-        Pixmap outlined = Pixmaps.outline(region, Color.gray, borderWidth);
+        PixmapRegion regiorn = new PixmapRegion(scaled);
+        Pixmap outlined = Pixmaps.outline(regiorn, Color.gray, borderWidth);
 
         String regionName = "terra-team-ui-" + team.name;
         Page page = UI.packer.getPages().first();
