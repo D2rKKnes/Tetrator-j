@@ -21,7 +21,8 @@ import terra.world.*;
 public class TerraIcons{
     public static TextureRegionDrawable
     eyeBleeding, eyeMelting, sunIcon, moonIcon, pulsarIcon, nanPlanetIcon;
-    private static final int iconSize = 32;
+    private static final int iconSize = 62;
+    private static final int borderWidth = 3;
 
     public static void loadTeamEmojis(){
         if(Vars.headless || UI.packer == null || TerraMod.MOD == null) return;
@@ -59,7 +60,7 @@ public class TerraIcons{
 
         Pixmap src = new Pixmap(spriteFile);
 
-        int maxInnerSize = iconSize - 3 * 2;
+        int maxInnerSize = iconSize - borderWidth * 2;
         float scale = Math.min((float)maxInnerSize / src.width, (float)maxInnerSize / src.height);
         int targetW = Math.max(1, Mathf.round(src.width * scale));
         int targetH = Math.max(1, Mathf.round(src.height * scale));
@@ -68,8 +69,14 @@ public class TerraIcons{
 
         Pixmap scaled = new Pixmap(iconSize, iconSize);
         scaled.draw(src, 0, 0, src.width, src.height, offsetX, offsetY, targetW, targetH, true);
-
-        Pixmap outlined = scaled.outline(Color.darkGray, 3);
+        scaled.each((x, y) -> {
+            int c = scaled.getRaw(x, y);
+            if((c & 0xff) > 0){
+                arc.util.Tmp.c1.set(c).mul(team.color);
+                scaled.setRaw(x, y, arc.util.Tmp.c1.rgba());
+            }
+        });
+        Pixmap outlined = scaled.outline(Color.darkGray, borderWidth);
 
         String regionName = "terra-team-ui-" + team.name;
         Page page = UI.packer.getPages().first();
