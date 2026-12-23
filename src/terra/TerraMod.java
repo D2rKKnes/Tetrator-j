@@ -49,6 +49,7 @@ public class TerraMod extends Mod{
     public static Mods.LoadedMod MOD;
     public TerraMod(){
         TerraTeams.load();
+        TerraIcons.initEvents();
         
         Events.on(ClientLoadEvent.class, e -> {       
             try{
