@@ -13,6 +13,7 @@ import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.graphics.MultiPacker.*;
 import mindustry.ui.*;
+import terra.*;
 import terra.world.*;
 
 public class TerraIcons{
@@ -20,15 +21,9 @@ public class TerraIcons{
     eyeBleeding, eyeMelting, sunIcon, moonIcon, pulsarIcon, nanPlanetIcon;
     private static final int iconSize = 32;
 
-    public static void packTeamIcons(MultiPacker packer){
-        if(Vars.headless) return;
-        packTeamIcon(packer, Team.blue.name, "terra-team-blue");
-        packTeamIcon(packer, Team.green.name, "terra-team-green");
-        packTeamIcon(packer, TerraTeams.evarsors.name, "terra-team-evarsors");
-        packTeamIcon(packer, TerraTeams.occult.name, "terra-team-occult");
-    }
     public static void loadTeamEmojis(){
-        if(Vars.headless) return;
+        if(Vars.headless || UI.packer == null || TerraMod.MOD == null) return;
+
         registerTeamEmoji(Team.blue);
         registerTeamEmoji(Team.green);
         registerTeamEmoji(TerraTeams.evarsors);
@@ -50,11 +45,17 @@ public class TerraIcons{
         if (nanPlanetIcon != null) Icon.icons.put("terra-unknown-planet", nanPlanetIcon);
     }
 
-    private static void packTeamIcon(MultiPacker packer, String teamName, String rawSpriteName){
-        if(!packer.has(rawSpriteName)) return;
+    private static void registerTeamEmoji(Team team){
+        if(team == null) return;
 
-        PixmapRegion raw = packer.get(rawSpriteName);
-        Pixmap src = raw.crop();
+        String targetFileName = "team-" + team.name + ".png";
+        Fi spriteFile = TerraMod.MOD.root.child("sprites").findAll(f -> f.name().equals(targetFileName)).firstOpt();
+        if(spriteFile == null || !spriteFile.exists()){
+            arc.util.Log.warn("Sprite not found: @", targetFileName);
+            return;
+        }
+
+        Pixmap src = new Pixmap(spriteFile);
 
         int maxInnerSize = iconSize - 3 * 2;
         float scale = Math.min((float)maxInnerSize / src.width, (float)maxInnerSize / src.height);
@@ -67,20 +68,25 @@ public class TerraIcons{
         scaled.draw(src, 0, 0, src.width, src.height, offsetX, offsetY, targetW, targetH, true);
 
         Pixmap outlined = scaled.outline(Color.darkGray, 3);
-        packer.add(PageType.ui, "terra-team-ui-" + teamName, outlined);
+
+        String regionName = "terra-team-ui-" + team.name;
+        Page page = UI.packer.getPages().first();
+        page.setDirty(false);
+        Rect rect = UI.packer.pack(regionName, outlined);
+        page.setDirty(true);
+        page.updateTexture(TextureFilter.linear, TextureFilter.linear, false);
+
+        TextureRegion region = new TextureRegion(
+            page.getTexture(),
+            (int)rect.x,
+            (int)rect.y,
+            (int)rect.width,
+            (int)rect.height
+        );
 
         src.dispose();
         scaled.dispose();
         outlined.dispose();
-    }
-
-    private static void registerTeamEmoji(Team team){
-        if(team == null) return;
-
-        String regionName = "terra-team-ui-" + team.name;
-        TextureRegion region = Core.atlas.find(regionName);
-        if(!region.found()) return;
-        if(region.texture != Core.atlas.find("logo").texture) return;
 
         int unicode = findFreeUnicode();
         Fonts.registerIcon(regionName, regionName, unicode, region);
