@@ -135,12 +135,6 @@ public class TerraMod extends Mod{
             TerraCacheLayer.dispose();
         });
     }
-
-    @Override
-    public void packSprites(MultiPacker packer){
-        super.packSprites(packer);
-        TerraIcons.packTeamIcons(packer);
-    }
     
     @Override
     public void init(){
