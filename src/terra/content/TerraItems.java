@@ -33,7 +33,7 @@ public class TerraItems{
             //occult
             terminusAlloy, terminusFragment, terminusCell, terminusVoid, 
             //other and unused
-            fish, cryotite, chippedFish, money, moneyStack, wonderflesh,
+            fish, cryotite, chippedFish, money, moneyStack, wonderflesh, wondercrystal,
             e5821;
 
     public static void load(){
@@ -226,6 +226,20 @@ public class TerraItems{
             healthScaling = 0.8f;
             magnetic = -0.4f;
         }};
+        zAlloy = new AdvancedItem("z-alloy", Color.valueOf("fcc762")){{
+            cost = 2.2f;
+            hardness = 5;
+            magnetic = 0.2f;
+            explosiveness = 0.5f;
+            healthScaling = 1f;
+        }
+            @Override
+            public void setStats(){
+                super.setStats();
+                stats.remove(Stat.radioactivity);
+                stats.add(Stat.radioactivity, "[stat]???%[]");
+            }
+        };
 
         //this is so ahhh bad
         // tantaliumAmmo1 = new AdvancedItem("tantalium-light-ammo", tantalium.color.cpy().mul(0.9f));
@@ -294,8 +308,14 @@ public class TerraItems{
         wonderflesh = new AdvancedItem("wonderflesh", Color.valueOf("d30000")){{
             cost = 3f;
             hardness = 1;
-            flammability = 0.15f;
-            charge = -0.25f;
+            flammability = 0.150001f;
+            charge = -0.250001f;
+        }};
+        wondercrystal = new AdvancedItem("wondercrystal", Color.valueOf("96b3f5")){{
+            cost = 1f;
+            hardness = 3;
+            charge = 0.3f;
+            magnetic = 0.05f;
         }};
 
         //e5821 = new Item("e5821");
