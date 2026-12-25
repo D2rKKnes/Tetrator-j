@@ -237,7 +237,7 @@ public class TerraItems{
             public void setStats(){
                 super.setStats();
                 stats.remove(Stat.radioactivity);
-                stats.add(Stat.radioactivity, "[stat]???%[]");
+                stats.add(Stat.radioactivity, "???%");
             }
         };
 
@@ -255,12 +255,14 @@ public class TerraItems{
             hardness = 6;
             healthScaling = 30f;
             frames = 12;
+            hideDetails = false;
         }};
         terminusFragment = new AdvancedItem("terminus-fragment"){{
             color = Color.valueOf("ffd1d1");
             cost = 3f;
             hardness = 5;
             charge = 10f;
+            hideDetails = false;
         }};
         terminusCell = new AdvancedItem("terminus-cell"){{
             color = Color.valueOf("ff474a").lerp(darkSteel.color.cpy(), 0.5f);
@@ -271,6 +273,7 @@ public class TerraItems{
             explosiveness = 5f;
             frames = 9;
             frameTime = 3f;
+            hideDetails = false;
         }};
         terminusVoid = new AdvancedItem("terminus-void"){{
             color = Color.valueOf("d91416").lerp(Color.black.cpy(), 0.8f);
@@ -278,6 +281,7 @@ public class TerraItems{
             healthScaling = -0.5f;
             frames = 5;
             transitionFrames = 4;
+            hideDetails = false;
         }};
         
         fish = new AdvancedItem("fish", Color.valueOf("807e7f"), true){{
@@ -285,6 +289,7 @@ public class TerraItems{
             hardness = 0;
             flammability = 0.03f;
             threat = 0f;
+            hideDetails = false;
         }};
         chippedFish = new AdvancedItem("chipped-fish", fish.color.cpy().lerp(darkSteel.color.cpy(), 0.75f), true){{
             cost = 10f;
@@ -293,29 +298,34 @@ public class TerraItems{
             explosiveness = 100f;
             magnetic = 0.1f;
             threat = 1f;
+            hideDetails = false;
         }};
         money = new AdvancedItem("money", Color.valueOf("5b8d46")){{
             cost = 0.02f;
             hardness = 0;
             flammability = 0.08f;
+            hideDetails = false;
         }};
         moneyStack = new AdvancedItem("money-stack", money.color.cpy().lerp(obsidianRubber.color.cpy(), 0.25f)){{
             cost = 0.9f;
             hardness = 0;
             flammability = 0.15f;
+            hideDetails = false;
         }};
 
         wonderflesh = new AdvancedItem("wonderflesh", Color.valueOf("d30000")){{
             cost = 3f;
             hardness = 1;
-            flammability = 0.150001f;
-            charge = -0.250001f;
+            flammability = 0.15f;
+            charge = -0.24f;
+            hideDetails = false;
         }};
         wondercrystal = new AdvancedItem("wondercrystal", Color.valueOf("96b3f5")){{
             cost = 1f;
             hardness = 3;
             charge = 0.3f;
             magnetic = 0.05f;
+            hideDetails = false;
         }};
 
         //e5821 = new Item("e5821");
