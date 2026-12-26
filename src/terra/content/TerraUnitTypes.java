@@ -4951,14 +4951,14 @@ public class TerraUnitTypes {
             hideDetails = false;
             flying = true;
             speed = 0.75f;
-            rotateSpeed = 2f;
+            rotateSpeed = 1.25f;
             drag = 0.05f;
             accel = 0.06f;
             hitSize = 40f;
             health = 36500;
             armor = 30;
-            engineSize = 5f;
-            engineOffset = 110f / 4f;
+            engineSize = 4.5f;
+            engineOffset = 111f / 4f;
             setEnginesMirror(
                 new UnitEngine(47f / 4f, -76f / 4f, 3.5f, -90f)
             );
@@ -5027,7 +5027,9 @@ public class TerraUnitTypes {
                     rotate = true;
                     rotateSpeed = 4f;
                     recoils = 2;
-                    recoil = 0.25f;
+                    recoil = 0.1f;
+                    recoilTime = 6f;
+                    layerOffset = 0.001f;
                     shoot = new ShootAlternate() {{
                         shots = 6;
                         shotDelay = 4f;
@@ -5094,6 +5096,53 @@ public class TerraUnitTypes {
                                 Drawf.tri(e.x, e.y, 2f * 0.5f, rad * 0.5f, j * 90f);
                             }
                         });
+                    }};
+                }},
+                new Weapon("terra-buryllius-artillery"){{
+                    shootSound = Sounds.shootRipple;
+                    x = 37f / 4f;
+                    y = -51f / 4f;
+                    shootY = 28f / 4f;
+                    reload = 100f;
+                    mirror = true;
+                    rotate = true;
+                    rotateSpeed = 4f;
+                    recoil = 0.5f;
+                    layerOffset = 0.001f;
+                    parts.add(
+                        new RegionPart("-shooter") {{
+                            mirror = false;
+                            under = true;
+                            progress = heatProgress = PartProgress.recoil;
+                            moveY = -1.5f;
+                        }}
+                    );
+                    bullet = new ArtilleryBulletType(3f, 80, "shell"){{
+                        hitEffect = Fx.dynamicExplosion;
+                        knockback = 2f;
+                        splashDamageRadius = 6f * 8f;
+                        splashDamage = 100f;
+                        maxRange = 20f * 8f;
+                        lifetime = (maxRange / speed) - (splashDamageRadius - 8f) / speed;
+                        width = height = 11f;
+                        collides = true;
+                        collidesTiles = true;
+                        backColor = trailColor = hitColor = lightColor = Color.valueOf("ffd646");
+                        frontColor = Color.white;
+                        fragBullets = 4;
+                        fragBullet = new ArtilleryBulletType(2f, 35, "shell"){{
+                            hitEffect = Fx.dynamicExplosion;
+                            knockback = 0.5f;
+                            splashDamageRadius = 3f * 8f;
+                            splashDamage = 50f;
+                            maxRange = 8f * 8f;
+                            lifetime = (maxRange / speed) - (splashDamageRadius - 8f) / speed;
+                            width = height = 5f;
+                            collides = true;
+                            collidesTiles = true;
+                            backColor = trailColor = hitColor = lightColor = Color.valueOf("ffd646");
+                            frontColor = Color.white;
+                        }};
                     }};
                 }}
             );
