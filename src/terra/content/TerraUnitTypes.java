@@ -5073,7 +5073,7 @@ public class TerraUnitTypes {
                             sides = 4;
                         }});
                         smokeEffect = Fx.shootSmokeSquare;
-                        hitEffect = despawnEffect = ew Effect(30, e -> {
+                        hitEffect = despawnEffect = new Effect(30, e -> {
                             Draw.z(Layer.effect);
                             color(Color.white, hitColor, e.fin());
                             stroke(0.5f + e.fout());
