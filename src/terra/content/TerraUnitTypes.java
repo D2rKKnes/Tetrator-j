@@ -5100,8 +5100,8 @@ public class TerraUnitTypes {
                 }},
                 new Weapon("terra-buryllius-artillery"){{
                     shootSound = Sounds.shootRipple;
-                    x = 37f / 4f;
-                    y = -51f / 4f;
+                    x = 110f / 4f;
+                    y = -6f / 4f;
                     shootY = 28f / 4f;
                     reload = 100f;
                     mirror = true;
@@ -5118,7 +5118,24 @@ public class TerraUnitTypes {
                         }}
                     );
                     bullet = new ArtilleryBulletType(3f, 80, "shell"){{
-                        hitEffect = Fx.dynamicExplosion;
+                        hitEffect = new Effect(26, e -> {
+                            color(Color.valueOf("ffd646"));
+                            e.scaled(6, i -> {
+                                stroke(3f * i.fout());
+                                Lines.circle(e.x, e.y, 3f + i.fin() * 25f);
+                            });
+                            color(Pal.darkerGray);
+                            randLenVectors(e.id, 5, 2f + 23f * e.finpow(), (x, y) -> {
+                                Fill.circle(e.x + x, e.y + y, e.fout() * 4f + 0.5f);
+                            });
+                            color(Color.valueOf("ffd646"));
+                            stroke(e.fout());
+                    
+                            randLenVectors(e.id + 1, 4, 1f + 23f * e.finpow(), (x, y) -> {
+                                lineAngle(e.x + x, e.y + y, Mathf.angle(x, y), 1f + e.fout() * 3f);
+                            });
+                            Drawf.light(e.x, e.y, 45f, Color.valueOf("ffd646"), 0.8f * e.fout());
+                        });
                         knockback = 2f;
                         splashDamageRadius = 6f * 8f;
                         splashDamage = 100f;
@@ -5131,7 +5148,24 @@ public class TerraUnitTypes {
                         frontColor = Color.white;
                         fragBullets = 4;
                         fragBullet = new ArtilleryBulletType(2f, 35, "shell"){{
-                            hitEffect = Fx.dynamicExplosion;
+                            hitEffect = new Effect(26, e -> {
+                                color(Color.valueOf("ffd646"));
+                                e.scaled(6, i -> {
+                                    stroke(3f * i.fout());
+                                    Lines.circle(e.x, e.y, 3f + i.fin() * 20f);
+                                });
+                                color(Pal.darkerGray);
+                                randLenVectors(e.id, 5, 2f + 23f * e.finpow(), (x, y) -> {
+                                    Fill.circle(e.x + x, e.y + y, e.fout() * 4f + 0.5f);
+                                });
+                                color(Color.valueOf("ffd646"));
+                                stroke(e.fout());
+                        
+                                randLenVectors(e.id + 1, 4, 1f + 23f * e.finpow(), (x, y) -> {
+                                    lineAngle(e.x + x, e.y + y, Mathf.angle(x, y), 1f + e.fout() * 3f);
+                                });
+                                Drawf.light(e.x, e.y, 45f, Color.valueOf("ffd646"), 0.8f * e.fout());
+                            });
                             knockback = 0.5f;
                             splashDamageRadius = 3f * 8f;
                             splashDamage = 50f;
