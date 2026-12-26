@@ -4979,7 +4979,7 @@ public class TerraUnitTypes {
                     y = -4f / 4f;
                     shootX = -3f / 4f;
                     shootY = 14f / 4f;
-                    reload = 60f;
+                    reload = 45f;
                     mirror = true;
                     rotate = true;
                     rotateSpeed = 6f;
@@ -5001,7 +5001,7 @@ public class TerraUnitTypes {
                     y = -66f / 4f;
                     shootX = -3f / 4f;
                     shootY = 14f / 4f;
-                    reload = 45f;
+                    reload = 35f;
                     mirror = true;
                     rotate = true;
                     rotateSpeed = 6f;
@@ -5015,6 +5015,85 @@ public class TerraUnitTypes {
                         length = 190f;
                         colors = new Color[]{Color.valueOf("ffd646").a(0.4f), Color.valueOf("ffd646"), Color.white};
                         knockback = 0.8f;
+                    }};
+                }},
+                new Weapon("terra-buryllius-dual"){{
+                    shootSound = Sounds.shootDisperse;
+                    x = 37f / 4f;
+                    y = -51f / 4f;
+                    shootY = 27f / 4f;
+                    reload = 80f;
+                    mirror = true;
+                    rotate = true;
+                    rotateSpeed = 4f;
+                    recoils = 2;
+                    recoil = 0.25f;
+                    shoot = new ShootAlternate() {{
+                        shots = 6;
+                        shotDelay = 4f;
+                        spread = 15f / 4;
+                    }};
+                    parts.add(
+                        new RegionPart("-shooter-l") {{
+                            mirror = false;
+                            under = true;
+                            recoilIndex = 0;
+                            progress = heatProgress = PartProgress.recoil;
+                            moveY = -1f;
+                        }},
+                        new RegionPart("-shooter-r") {{
+                            mirror = false;
+                            under = true;
+                            recoilIndex = 1;
+                            progress = heatProgress = PartProgress.recoil;
+                            moveY = -1f;
+                        }}
+                    );
+                    bullet = new BasicBulletType(6.7f, 50){{
+                        sprite = "terra-plasma";
+                        velocityScaleRandMin = 0.825f;
+                        width = height = 6f;
+                        shrinkX = shrinkY = 0f;
+                        despawnHit = true;
+                        reflectable = false;
+                        drag = 0.01f;
+                        splashDamageRadius = 8f;
+                        splashDamage = 15f;
+                        buildingDamageMultiplier = 1.15f;
+                        lifetime = 40f;
+                        lightOpacity = 0.5f;
+                        trailWidth = 1.3f;
+                        trailLength = 6;
+                        trailColor = backColor = hitColor = lightColor = Color.valueOf("ffd646");
+                        frontColor = Color.white;
+                        parts.add(new FlarePart(){{
+                            color1 = hitColor;
+                            radius = radiusTo = 10;
+                            stroke = 2f;
+                            sides = 4;
+                        }});
+                        smokeEffect = Fx.shootSmokeSquare;
+                        hitEffect = despawnEffect = ew Effect(30, e -> {
+                            Draw.z(Layer.effect);
+                            color(Color.white, hitColor, e.fin());
+                            stroke(0.5f + e.fout());
+                            randLenVectors(e.id, 5, e.fin() * 15f, (x, y) -> {
+                                float ang = Mathf.angle(x, y);
+                                lineAngle(e.x + x, e.y + y, ang, e.fout() * 3 + 1f);
+                            });
+                            Drawf.light(e.x, e.y, 20f, e.color, 0.6f * e.fout());
+    
+                            stroke(1f);
+                            float rad = Mathf.lerp(10f, 0f, e.fin());
+                            Draw.color(hitColor);
+                            for(int j = 0; j < 4; j++){
+                                Drawf.tri(e.x, e.y, 2f, rad, j * 90f);
+                            }
+                            Draw.color(Color.white);
+                            for(int j = 0; j < 4; j++){
+                                Drawf.tri(e.x, e.y, 2f * 0.5f, rad * 0.5f, j * 90f);
+                            }
+                        });
                     }};
                 }}
             );
