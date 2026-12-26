@@ -4972,7 +4972,7 @@ public class TerraUnitTypes {
                     outline = false;
                 }}
             );
-            weapons.add(
+            weapons.addAll(
                 new Weapon("terra-buryllius-mount"){{
                     shootSound = Sounds.shootArtillery;
                     x = 57f / 4f;
