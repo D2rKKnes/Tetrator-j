@@ -4955,7 +4955,7 @@ public class TerraUnitTypes {
             drag = 0.05f;
             accel = 0.06f;
             hitSize = 40f;
-            health = 36500;
+            health = 28500;
             armor = 30;
             engineSize = 4.5f;
             engineOffset = 111f / 4f;
@@ -5106,7 +5106,7 @@ public class TerraUnitTypes {
                     reload = 100f;
                     mirror = true;
                     rotate = true;
-                    rotateSpeed = 4f;
+                    rotateSpeed = 2.5f;
                     recoil = 0.5f;
                     layerOffset = 0.001f;
                     parts.add(
@@ -5117,7 +5117,7 @@ public class TerraUnitTypes {
                             moveY = -1.5f;
                         }}
                     );
-                    bullet = new ArtilleryBulletType(3f, 80, "shell"){{
+                    bullet = new ArtilleryBulletType(3.5f, 80, "shell"){{
                         hitEffect = new Effect(26, e -> {
                             color(Color.valueOf("ffd646"));
                             e.scaled(6, i -> {
@@ -5139,15 +5139,15 @@ public class TerraUnitTypes {
                         knockback = 2f;
                         splashDamageRadius = 6f * 8f;
                         splashDamage = 100f;
-                        maxRange = 20f * 8f;
+                        maxRange = 25f * 8f;
                         lifetime = (maxRange / speed) - (splashDamageRadius - 8f) / speed;
                         width = height = 11f;
                         collides = true;
                         collidesTiles = true;
                         backColor = trailColor = hitColor = lightColor = Color.valueOf("ffd646");
                         frontColor = Color.white;
-                        fragBullets = 4;
-                        fragBullet = new ArtilleryBulletType(2f, 35, "shell"){{
+                        fragBullets = 7;
+                        fragBullet = new ArtilleryBulletType(3f, 35, "shell"){{
                             hitEffect = new Effect(26, e -> {
                                 color(Color.valueOf("ffd646"));
                                 e.scaled(6, i -> {
@@ -5169,7 +5169,7 @@ public class TerraUnitTypes {
                             knockback = 0.5f;
                             splashDamageRadius = 3f * 8f;
                             splashDamage = 50f;
-                            maxRange = 8f * 8f;
+                            maxRange = 15f * 8f;
                             lifetime = (maxRange / speed) - (splashDamageRadius - 8f) / speed;
                             width = height = 5f;
                             collides = true;
@@ -5177,6 +5177,40 @@ public class TerraUnitTypes {
                             backColor = trailColor = hitColor = lightColor = Color.valueOf("ffd646");
                             frontColor = Color.white;
                         }};
+                    }};
+                }},
+                new Weapon("terra-buryllius-weapon"){{
+                    shootSound = Sounds.shootNavanax;
+                    soundPitchMin = 1f;
+                    top = false;
+                    mirror = false;
+                    shake = 11f;
+                    shootY = 0f;
+                    x = y = 0;
+                    reload = cooldownTime = 213f;
+                    recoil = 0f;
+    
+                    shootStatusDuration = 60f * 2f;
+                    shootStatus = StatusEffects.slow;
+                    parentizeEffects = true;
+    
+                    bullet = new FancyLaserBulletType(){{
+                        length = 300f;
+                        damage = 450f;
+                        width = 50f;
+    
+                        lifetime = 50f;
+    
+                        lightningSpacing = 35f;
+                        lightningLength = 5;
+                        lightningDelay = 1.1f;
+                        lightningLengthRand = 15;
+                        lightningDamage = 50;
+                        lightningAngleRand = 40f;
+                        largeHit = true;
+                        lightColor = lightningColor = Color.valueOf("ffd646");
+                        colors = new Color[]{Color.valueOf("ffd646").cpy().a(0.4f), Color.valueOf("ffd646"), Color.white};
+                        
                     }};
                 }}
             );
