@@ -4950,17 +4950,17 @@ public class TerraUnitTypes {
         buryllius = new CopisUnitType("buryllius"){{
             hideDetails = false;
             flying = true;
-            speed = 1f;
+            speed = 0.75f;
             rotateSpeed = 2f;
             drag = 0.05f;
             accel = 0.06f;
             hitSize = 40f;
             health = 36500;
             armor = 30;
-            engineSize = 6f;
-            engineOffset = 105f / 4f;
+            engineSize = 5f;
+            engineOffset = 110f / 4f;
             setEnginesMirror(
-                new UnitEngine(47f / 4f, -73f / 4f, 5f, 0f)
+                new UnitEngine(47f / 4f, -76f / 4f, 3.5f, -90f)
             );
             lowAltitude = true;
             constructor = UnitEntity::create;
@@ -4970,6 +4970,52 @@ public class TerraUnitTypes {
                     mirror = false;
                     layer = Layer.flyingUnitLow - 0.002f;
                     outline = false;
+                }}
+            );
+            weapons.add(
+                new Weapon("terra-buryllius-mount"){{
+                    shootSound = Sounds.shootArtillery;
+                    x = 57f / 4f;
+                    y = -4f / 4f;
+                    shootX = -3f / 4f;
+                    shootY = 14f / 4f;
+                    reload = 60f;
+                    mirror = true;
+                    rotate = true;
+                    rotateSpeed = 6f;
+                    recoil = 1f;
+                    bullet = new FancyLaserBulletType(){{
+                        damage = 95f;
+                        recoil = 0f;
+                        sideAngle = 90f;
+                        sideWidth = 0.8f;
+                        sideLength = 30f;
+                        length = 190f;
+                        colors = new Color[]{Color.valueOf("ffd646").a(0.4f), Color.valueOf("ffd646"), Color.white};
+                        knockback = 0.8f;
+                    }};
+                }},
+                new Weapon("terra-buryllius-mount"){{
+                    shootSound = Sounds.shootArtillery;
+                    x = 118f / 4f;
+                    y = -66f / 4f;
+                    shootX = -3f / 4f;
+                    shootY = 14f / 4f;
+                    reload = 45f;
+                    mirror = true;
+                    rotate = true;
+                    rotateSpeed = 6f;
+                    recoil = 1f;
+                    bullet = new FancyLaserBulletType(){{
+                        damage = 95f;
+                        recoil = 0f;
+                        sideAngle = 90f;
+                        sideWidth = 0.8f;
+                        sideLength = 30f;
+                        length = 190f;
+                        colors = new Color[]{Color.valueOf("ffd646").a(0.4f), Color.valueOf("ffd646"), Color.white};
+                        knockback = 0.8f;
+                    }};
                 }}
             );
         }};
