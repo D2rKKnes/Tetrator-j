@@ -73,7 +73,7 @@ public class TerraUnitTypes {
     noise, push, shake, aftershock,
     dart, arrow,
     //other copis
-    tandem, 
+    tandem, buryllius, 
     //missiles
     flightLeadMissile, flightTitaniumMissile, flightMetaglassMissile, 
     aircraftThoriumMissile, aircraftThermoxiteMissile, aircraftFissileMissile, 
@@ -4945,6 +4945,33 @@ public class TerraUnitTypes {
                     hitEffect = despawnEffect = TerraFx.circleFadeSmall;
                 }};
             }});
+        }};
+
+        buryllius = new CopisUnitType("buryllius"){{
+            hideDetails = false;
+            flying = true;
+            speed = 1f;
+            rotateSpeed = 2f;
+            drag = 0.05f;
+            accel = 0.06f;
+            hitSize = 40f;
+            health = 36500;
+            armor = 30;
+            engineSize = 6f;
+            engineOffset = 105f / 4f;
+            setEnginesMirror(
+                new UnitEngine(47f / 4f, -73f / 4f, 5f, 0f)
+            );
+            lowAltitude = true;
+            constructor = UnitEntity::create;
+            immunities.addAll(TerraStatusEffects.acidCorroded);
+            parts.addAll(
+                new RegionPart("-bottom"){{
+                    mirror = false;
+                    layer = Layer.flyingUnitLow - 0.002f;
+                    outline = false;
+                }}
+            );
         }};
 
         // calamity = new UnitType("calamity"){{
