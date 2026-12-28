@@ -105,11 +105,11 @@ public class AdvancedRepairTurret extends RepairTurret{
                 rotation = Mathf.slerpDelta(rotation, angle, 0.5f * efficiency * timeScale);
             }
 
-            // //create heal effect periodically
-            // if(healed && target2 instanceof Building b && b.damaged() && (effectTimer += Time.delta) >= 20){
-            //     Fx.healBlockFull.at(b.x, b.y, 0f, laserColor.cpy().lerp(phaseColor, phaseHeat), b.block);
-            //     effectTimer = 0f;
-            // }
+            //create heal effect periodically
+            if(healed && target2 instanceof Building b && b.damaged() && (effectTimer += Time.delta) >= 20){
+                Fx.healBlockFull.at(b.x, b.y, 0f, laserColor.cpy().lerp(phaseColor, phaseHeat), b.block);
+                effectTimer = 0f;
+            }
 
             strength = Mathf.lerpDelta(strength, healed ? 1f : 0f, 0.08f * Time.delta);
 
