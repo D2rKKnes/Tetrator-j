@@ -53,9 +53,8 @@ public class AdvancedRepairTurret extends RepairTurret{
         super.setStats();
         if(boostItems != null && boostItems.length > 0){
             stats.timePeriod = phaseUseTime;
-            stats.remove(Stat.booster);
             stats.add(Stat.booster, StatValues.itemBoosters(
-                "+{0} " + StatUnit.perSecond.localized(),
+                "+{0} " + Stat.repairSpeed.localized() + StatUnit.perSecond.localized(),
                 phaseUseTime,
                 phaseBoost * 60f,
                 0f,
@@ -129,7 +128,7 @@ public class AdvancedRepairTurret extends RepairTurret{
             Draw.rect(region, x, y, rotation - 90);
 
             Color beamLaserColor = Tmp.c1.set(laserColor).lerp(phaseColor, phaseHeat);
-            Color beamTopColor   = Tmp.c2.set(laserTopColor).lerp(phaseColor, phaseHeat);
+            Color beamTopColor = Tmp.c2.set(laserTopColor);
 
             Sized sizedTarget = target2 instanceof Sized s ? s : null;
 
