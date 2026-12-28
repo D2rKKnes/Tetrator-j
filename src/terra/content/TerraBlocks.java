@@ -86,6 +86,8 @@ public class TerraBlocks{
     pulseDrill, plasmaDrill, beamMiningFacility,
     //storage
     coreRay, coreSolaris, coreStellaris,
+    //defence
+    pointMender, pointRepairer,
     //turrets
     flight, dynamics, electricShock, ejection, fracture, aircraft,
     //units
@@ -1523,6 +1525,19 @@ public class TerraBlocks{
                 return new TextureRegion[]{this.fullRegion};
             }
         };
+
+        //defence
+        pointMender = new RepairTurret("point-mender"){{
+            requirements(Category.effect, with(Items.lead, 35, TerraItems.titaniumPlate, 15, Items.silicon, 20));
+            repairSpeed = 100f / 60f;
+            repairRadius = 74f;
+            beamWidth = 0.7f;
+            powerUse = 0.8f;
+            pulseRadius = 5f;
+            ambientSoundVolume = 0.9f;
+            targetUnits = false;
+            targetBlocks = true;
+        }};
 
         //turrets
         flight = new ItemTurret("flight"){{
