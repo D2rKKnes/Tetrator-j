@@ -52,13 +52,12 @@ public class AdvancedRepairTurret extends RepairTurret{
     public void setStats(){
         super.setStats();
         if(boostItems != null && boostItems.length > 0){
-            stats.add(Stat.booster, StatValues.itemBoosters(
-                "+{0} " + Stat.repairSpeed.localized() + StatUnit.perSecond.localized(),
-                phaseUseTime,
-                phaseBoost * 60f,
-                0f,
-                boostItems
-            ));
+            stats.remove(Stat.booster);
+            if(acceptCoolant){
+                //stats.remove(Stat.booster);
+                stats.add(Stat.booster, StatValues.speedBoosters(Core.bundle.get("bar.strength"), coolantUse, coolantMultiplier, true, this::consumesLiquid));
+            }
+            stats.add(Stat.booster, StatValues.itemBoosters("+{0} " + Stat.repairSpeed.localized() + StatUnit.perSecond.localized(), phaseUseTime, phaseBoost * 60f, 0f, boostItems));
         }
     }
 
