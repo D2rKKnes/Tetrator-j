@@ -24,7 +24,7 @@ import static mindustry.Vars.*;
 public class AdvancedRepairTurret extends RepairTurret{
     public boolean targetBlocks = false;
     public boolean targetUnits = true;
-
+    protected static final Rect rect = new Rect();
     public @Nullable ItemStack[] boostItems;
     public float phaseUseTime = 350f;
     public float phaseBoost = 0.5f;
@@ -109,7 +109,7 @@ public class AdvancedRepairTurret extends RepairTurret{
             strength = Mathf.lerpDelta(strength, healed ? 1f : 0f, 0.08f * Time.delta);
 
             if(timer(timerTarget, 20)){
-                rect.setSize(repairRadius * 2).setCenter(x, y);
+                AdvancedRepairTurret.rect.setSize(repairRadius * 2).setCenter(x, y);
                 target2 = null;
                 if(targetUnits){
                     target2 = Units.closest(team, x, y, repairRadius, Unit::damaged);
