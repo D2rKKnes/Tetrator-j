@@ -76,7 +76,10 @@ public class TerraVerilusTree {
                                 node(powerNodeHuge, () -> {
                                     node(surgeTowerOmega, () -> {});
                                 });
-                                node(forceProjector, () -> {});
+                                node(pointMender, () -> {
+                                    node(forceProjector, () -> {});
+                                    node(pointRepairer, () -> {});
+                                });
                             });
                             node(multicellBattery, () -> {
                                 node(batteryLarge, () -> {});
@@ -105,7 +108,7 @@ public class TerraVerilusTree {
                                 });
                                 node(darkSteelWorkshop, Seq.with(new Objectives.Research(diamondGlass)), () -> {
                                     node(stabilizer, Seq.with(new Objectives.Research(antimatterCollider)), () -> {});
-                                    node(singularityForge, Seq.with(new AtWave(verilus, 75)), () -> {});
+                                    node(singularityForge, Seq.with(new AtWave(verilus, 75), new Objectives.Research(coreSolaris)), () -> {});
                                 });
                                 node(electricalWell, () -> {});
                                 node(ventPump, () -> {});
