@@ -1534,9 +1534,13 @@ public class TerraBlocks{
             beamWidth = 0.7f;
             powerUse = 0.8f;
             pulseRadius = 5f;
+            length = 3f;
             ambientSoundVolume = 0.9f;
             targetUnits = false;
             targetBlocks = true;
+            boostItems = ItemStack.with(TerraItems.diamondDust, 1);
+            phaseUseTime = 8f * 60f;
+            phaseBoost = 50f / 60f;
         }};
 
         //turrets
