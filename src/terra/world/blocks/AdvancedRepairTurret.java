@@ -106,7 +106,7 @@ public class AdvancedRepairTurret extends RepairTurret{
             }
 
             //create heal effect periodically
-            if(healed && target2 instanceof Building b && b.damaged() && (effectTimer += Time.delta) >= 1){
+            if(healed && target2 instanceof Building b && b.damaged() && (effectTimer += Time.delta) >= 20){
                 Fx.healBlockFull.at(b.x, b.y, 0f, laserColor.cpy().lerp(phaseColor, phaseHeat), b.block);
                 effectTimer = 0f;
             }
