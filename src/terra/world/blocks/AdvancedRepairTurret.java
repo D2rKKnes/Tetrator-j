@@ -31,6 +31,7 @@ public class AdvancedRepairTurret extends RepairTurret{
     public Color phaseColor = Pal.techBlue;
     protected @Nullable ConsumeItems itemConsumer;
     public int timerBoost = timers++;
+    public float effectTimer;
 
     public AdvancedRepairTurret(String name){
         super(name);
@@ -102,6 +103,12 @@ public class AdvancedRepairTurret extends RepairTurret{
                     target2.heal(repairSpeed * speedMult * strength * edelta() * multiplier);
                 }
                 rotation = Mathf.slerpDelta(rotation, angle, 0.5f * efficiency * timeScale);
+            }
+
+            //create heal effect periodically
+            if(healed && target2 instanceof Building b && b.damaged() && (effectTimer += Time.delta) >= 1){
+                healEffect.at(b.x, b.y, 0f, laserColor.cpy().lerp(phaseColor, phaseHeat), b.block);
+                effectTimer = 0f;
             }
 
             strength = Mathf.lerpDelta(strength, healed ? 1f : 0f, 0.08f * Time.delta);
