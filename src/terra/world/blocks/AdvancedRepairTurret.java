@@ -29,6 +29,7 @@ public class AdvancedRepairTurret extends RepairTurret{
     public float phaseUseTime = 350f;
     public float phaseBoost = 0.5f;
     public Color phaseColor = Pal.techBlue;
+    public Color phaseTopColor = Color.white;
     protected @Nullable ConsumeItems itemConsumer;
     public int timerBoost = timers++;
 
@@ -89,7 +90,7 @@ public class AdvancedRepairTurret extends RepairTurret{
             }
 
             boolean healed = false;
-            float speedMult = 1f + phaseBoost * phaseHeat;
+            float speedBoost = phaseBoost * phaseHeat;
             float multiplier = 1f;
             if(acceptCoolant){
                 multiplier = 1f + liquids.current().heatCapacity * coolantMultiplier * optionalEfficiency;
@@ -99,7 +100,7 @@ public class AdvancedRepairTurret extends RepairTurret{
                 float angle = Angles.angle(x, y, target2.x() + offset.x, target2.y() + offset.y);
                 if(Angles.angleDist(angle, rotation) < 30f){
                     healed = true;
-                    target2.heal(repairSpeed * speedMult * strength * edelta() * multiplier);
+                    target2.heal((repairSpeed + speedBoost) * strength * edelta() * multiplier);
                 }
                 rotation = Mathf.slerpDelta(rotation, angle, 0.5f * efficiency * timeScale);
             }
@@ -133,7 +134,7 @@ public class AdvancedRepairTurret extends RepairTurret{
             Draw.rect(region, x, y, rotation - 90);
 
             Color beamLaserColor = Tmp.c1.set(laserColor).lerp(phaseColor, phaseHeat);
-            Color beamTopColor = Tmp.c2.set(laserTopColor);
+            Color beamTopColor = Tmp.c2.set(laserTopColor).lerp(phaseTopColor, phaseHeat);
 
             Sized sizedTarget = target2 instanceof Sized s ? s : null;
 
