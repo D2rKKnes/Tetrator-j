@@ -52,7 +52,6 @@ public class AdvancedRepairTurret extends RepairTurret{
     public void setStats(){
         super.setStats();
         if(boostItems != null && boostItems.length > 0){
-            stats.timePeriod = phaseUseTime;
             stats.add(Stat.booster, StatValues.itemBoosters(
                 "+{0} " + Stat.repairSpeed.localized() + StatUnit.perSecond.localized(),
                 phaseUseTime,
