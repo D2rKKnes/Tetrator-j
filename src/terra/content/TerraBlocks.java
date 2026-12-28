@@ -1527,7 +1527,7 @@ public class TerraBlocks{
         };
 
         //defence
-        pointMender = new RepairTurret("point-mender"){{
+        pointMender = new AdvancedRepairTurret("point-mender"){{
             requirements(Category.effect, with(Items.lead, 35, TerraItems.titaniumPlate, 15, Items.silicon, 20));
             repairSpeed = 100f / 60f;
             repairRadius = 74f;
