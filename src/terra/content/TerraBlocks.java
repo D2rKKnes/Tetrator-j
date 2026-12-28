@@ -1545,21 +1545,21 @@ public class TerraBlocks{
         pointRepairer = new AdvancedRepairTurret("point-repairer"){{
             requirements(Category.effect, with(Items.lead, 160, TerraItems.titaniumPlate, 90, TerraItems.darkSteel, 60, TerraItems.diamondGlass, 115));
             size = 2;
-            repairSpeed = 500f / 60f;
+            repairSpeed = 325f / 60f;
             repairRadius = 150f;
             beamWidth = 1f;
             powerUse = 130f / 60f;
             pulseRadius = 6f;
-            length = 6f;
+            length = 5.5f;
             ambientSoundVolume = 1.3f;
             targetUnits = false;
             targetBlocks = true;
             boostItems = ItemStack.with(TerraItems.thermoxite, 1);
             phaseUseTime = 6f * 60f;
-            phaseBoost = 200f / 60f;
-            coolantUse = 0.1f;
-            coolantMultiplier = 1.25f;
-            acceptCoolant = true;
+            phaseBoost = 125f / 60f;
+            // coolantUse = 0.1f;
+            // coolantMultiplier = 1.25f;
+            // acceptCoolant = true;
         }};
 
         //turrets
