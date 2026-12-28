@@ -31,7 +31,6 @@ public class AdvancedRepairTurret extends RepairTurret{
     public Color phaseColor = Pal.techBlue;
     protected @Nullable ConsumeItems itemConsumer;
     public int timerBoost = timers++;
-    public float effectTimer;
 
     public AdvancedRepairTurret(String name){
         super(name);
@@ -66,6 +65,7 @@ public class AdvancedRepairTurret extends RepairTurret{
     public class AdvancedRepairPointBuild extends RepairPointBuild{
         public Healthc target2;
         public float phaseHeat;
+        public float effectTimer;
 
         @Override
         public void updateTile(){
