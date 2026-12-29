@@ -24,8 +24,8 @@ import mindustry.world.meta.*;
 import static mindustry.Vars.*;
 
 public class VerilusAsteroidGenerator extends BlankPlanetGenerator{
-    public int min = 26, max = 39, octaves = 1, foct = 3;
-    public float radMin = 18f, radMax = 54f, persistence = 0.28f, scale = 400f, mag = 0.91f, thresh = 1.6f;
+    public int min = 20, max = 30, octaves = 1, foct = 3;
+    public float radMin = 18f, radMax = 48f, persistence = 0.28f, scale = 400f, mag = 0.91f, thresh = 1.6f;
     public float fmag = 0.5f, fscl = 36f, fper = 0.6f;
     public float stoneChance = 0f, iceChance = 0.38f, carbonChance = 0.6f;
 
