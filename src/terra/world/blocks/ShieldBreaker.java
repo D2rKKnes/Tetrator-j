@@ -36,7 +36,7 @@ public class ShieldBreaker extends Block {
     public TextureRegion heatRegion;
     public Effect activateEffect = Fx.shockwave;
 
-    public BaseShield(String name){
+    public ShieldBreaker(String name){
         super(name);
 
         hasPower = true;
