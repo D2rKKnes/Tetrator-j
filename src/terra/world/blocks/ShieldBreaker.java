@@ -1,5 +1,6 @@
 package terra.world.blocks;
 
+import arc.*;
 import arc.graphics.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
@@ -8,14 +9,11 @@ import arc.util.*;
 import arc.util.io.*;
 import mindustry.content.*;
 import mindustry.entities.*;
-import mindustry.game.*;
 import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.logic.*;
-import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.blocks.defense.*;
-import mindustry.world.meta.*;
 
 import static mindustry.Vars.*;
 
@@ -48,7 +46,7 @@ public class ShieldBreaker extends Block {
     @Override
     public void load(){
         super.load();
-        heat = Core.atlas.find(name + heatRegion);
+        heatRegion = Core.atlas.find(name + heatSuffix);
     }
 
     @Override
